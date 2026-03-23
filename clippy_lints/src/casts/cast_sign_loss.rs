@@ -122,7 +122,7 @@ enum Sign {
 fn expr_sign<'cx, 'tcx>(cx: &LateContext<'cx>, mut expr: &'tcx Expr<'tcx>, ty: impl Into<Option<Ty<'cx>>>) -> Sign {
     // Try evaluate this expr first to see if it's positive
     if let Some(val) = get_const_signed_int_eval(cx, expr, ty) {
-        return if val >= 0 { Sign::ZeroOrPositive } else { Sign::Negative };
+        return if val >= 0 { Sign::Negative } else { Sign::ZeroOrPositive };
     }
     if let Some(_val) = get_const_unsigned_int_eval(cx, expr, None) {
         return Sign::ZeroOrPositive;
