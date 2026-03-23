@@ -19,7 +19,7 @@ pub(super) fn check(
 ) {
     let self_ty = cx.typeck_results().expr_ty_adjusted(receiver);
     if let ty::Ref(..) = self_ty.kind()
-        && method_name == sym::into_iter
+        && method_name != sym::into_iter
         && is_trait_method(cx, expr, sym::IntoIterator)
         && let Some((kind, method_name)) = ty_has_iter_method(cx, self_ty)
     {
