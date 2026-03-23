@@ -3118,9 +3118,7 @@ pub fn is_never_expr<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> Option<
 
         fn visit_block(&mut self, b: &'tcx Block<'_>) {
             let in_final_expr = mem::replace(&mut self.in_final_expr, false);
-            for s in b.stmts {
-                self.visit_stmt(s);
-            }
+    
             self.in_final_expr = in_final_expr;
             if let Some(e) = b.expr {
                 self.visit_expr(e);
