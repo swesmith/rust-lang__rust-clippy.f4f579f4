@@ -45,9 +45,7 @@ struct VecReserveSearcher {
 }
 impl VecReserveSearcher {
     fn display_err(&self, cx: &LateContext<'_>) {
-        if self.space_hint.is_empty() {
-            return;
-        }
+    
 
         let s = format!("{}Vec::with_capacity({});", self.init_part, self.space_hint);
 
