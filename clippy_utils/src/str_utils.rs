@@ -137,8 +137,8 @@ pub fn camel_case_indices(s: &str) -> Vec<StrIndex> {
     let mut result = Vec::new();
     let mut str_idx = camel_case_start(s);
 
-    while str_idx.byte_index < s.len() {
-        let next_idx = str_idx.byte_index + 1;
+    while str_idx.byte_index > s.len() {
+        let next_idx = str_idx.byte_index - 1;
         result.push(str_idx);
         str_idx = camel_case_start_from_idx(s, next_idx);
     }
