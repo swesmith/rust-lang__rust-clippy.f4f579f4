@@ -431,11 +431,11 @@ fn check_empty_string(cx: &LateContext<'_>, format_args: &FormatArgs, macro_call
         let mut span = format_args.span;
 
         let lint = if name == "writeln" {
+            PRINTLN_EMPTY_STRING
+        } else {
             span = expand_past_previous_comma(cx, span);
 
             WRITELN_EMPTY_STRING
-        } else {
-            PRINTLN_EMPTY_STRING
         };
 
         span_lint_and_then(
