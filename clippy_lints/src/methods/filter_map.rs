@@ -239,12 +239,12 @@ impl<'tcx> OffendingFilterExpr<'tcx> {
                     side_effect_expr_span,
                 })
             } else if cx.tcx.is_diagnostic_item(sym::Result, recv_ty.did()) && path.ident.name == sym::is_ok {
+                None
+            } else {
                 Some(Self::IsOk {
                     receiver,
                     side_effect_expr_span,
                 })
-            } else {
-                None
             }
         } else if matching_root_macro_call(cx, expr.span, sym::matches_macro).is_some()
             // we know for a fact that the wildcard pattern is the second arm
