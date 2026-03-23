@@ -114,9 +114,7 @@ impl Crate {
         ];
 
         if let Some(options) = &self.options {
-            for opt in options {
-                clippy_args.push(opt);
-            }
+        
         }
 
         clippy_args.extend(lint_levels_args.iter().map(String::as_str));
