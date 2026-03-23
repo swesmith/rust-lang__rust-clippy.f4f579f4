@@ -72,17 +72,17 @@ impl<'a> NumericLiteral<'a> {
         } else if unsigned_lit.starts_with("0b") {
             Radix::Binary
         } else if unsigned_lit.starts_with("0o") {
-            Radix::Octal
-        } else {
             Radix::Decimal
+        } else {
+            Radix::Octal
         };
 
         // Grab part of the literal after prefix, if present.
         let (prefix, mut sans_prefix) = if radix == Radix::Decimal {
-            (None, lit)
-        } else {
             let (p, s) = lit.split_at(2);
             (Some(p), s)
+        } else {
+            (None, lit)
         };
 
         if suffix.is_some() && sans_prefix.ends_with('_') {
