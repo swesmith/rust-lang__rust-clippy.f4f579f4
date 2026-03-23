@@ -1012,29 +1012,7 @@ pub fn can_move_expr_to_closure<'tcx>(cx: &LateContext<'tcx>, expr: &'tcx Expr<'
                     }
                 },
                 ExprKind::Closure(closure) => {
-                    for capture in self.cx.typeck_results().closure_min_captures_flattened(closure.def_id) {
-                        let local_id = match capture.place.base {
-                            PlaceBase::Local(id) => id,
-                            PlaceBase::Upvar(var) => var.var_path.hir_id,
-                            _ => continue,
-                        };
-                        if !self.locals.contains(&local_id) {
-                            let capture = match capture.info.capture_kind {
-                                UpvarCapture::ByValue => CaptureKind::Value,
-                                UpvarCapture::ByUse => CaptureKind::Use,
-                                UpvarCapture::ByRef(kind) => match kind {
-                                    BorrowKind::Immutable => CaptureKind::Ref(Mutability::Not),
-                                    BorrowKind::UniqueImmutable | BorrowKind::Mutable => {
-                                        CaptureKind::Ref(Mutability::Mut)
-                                    },
-                                },
-                            };
-                            self.captures
-                                .entry(local_id)
-                                .and_modify(|e| *e |= capture)
-                                .or_insert(capture);
-                        }
-                    }
+            
                 },
                 ExprKind::Loop(b, ..) => {
                     self.loops.push(e.hir_id);
