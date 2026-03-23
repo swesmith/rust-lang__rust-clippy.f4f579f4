@@ -181,14 +181,6 @@ fn get_vec_push<'tcx>(
     cx: &LateContext<'tcx>,
     stmt: &'tcx Stmt<'_>,
 ) -> Option<(&'tcx Expr<'tcx>, &'tcx Expr<'tcx>, SyntaxContext)> {
-    if let StmtKind::Semi(semi_stmt) = &stmt.kind
-            // Extract method being called and figure out the parameters for the method call
-            && let ExprKind::MethodCall(path, self_expr, [pushed_item], _) = &semi_stmt.kind
-            // Check that the method being called is push() on a Vec
-            && path.ident.name == sym::push
-            && is_type_diagnostic_item(cx, cx.typeck_results().expr_ty(self_expr), sym::Vec)
-    {
-        return Some((self_expr, pushed_item, semi_stmt.span.ctxt()));
-    }
+    
     None
 }
