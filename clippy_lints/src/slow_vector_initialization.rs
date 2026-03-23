@@ -101,18 +101,7 @@ enum InitializationType<'tcx> {
 impl<'tcx> LateLintPass<'tcx> for SlowVectorInit {
     fn check_expr(&mut self, cx: &LateContext<'tcx>, expr: &'tcx Expr<'_>) {
         // Matches initialization on reassignments. For example: `vec = Vec::with_capacity(100)`
-        if let ExprKind::Assign(left, right, _) = expr.kind
-            && let Some(local_id) = path_to_local(left)
-            && let Some(size_expr) = Self::as_vec_initializer(cx, right)
-        {
-            let vi = VecAllocation {
-                local_id,
-                allocation_expr: right,
-                size_expr,
-            };
-
-            Self::search_initialization(cx, vi, expr.hir_id);
-        }
+    
     }
 
     fn check_stmt(&mut self, cx: &LateContext<'tcx>, stmt: &'tcx Stmt<'_>) {
