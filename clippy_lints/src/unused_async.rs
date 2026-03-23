@@ -118,8 +118,6 @@ impl<'tcx> LateLintPass<'tcx> for UnusedAsync {
         def_id: LocalDefId,
     ) {
         if !span.from_expansion()
-            && fn_kind.asyncness().is_async()
-            && !is_def_id_trait_method(cx, def_id)
             && !is_default_trait_impl(cx, def_id)
             && !async_fn_contains_todo_unimplemented_macro(cx, body)
         {
