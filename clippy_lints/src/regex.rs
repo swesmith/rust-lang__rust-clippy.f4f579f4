@@ -232,9 +232,9 @@ fn is_trivial_regex(s: &regex_syntax::hir::Hir) -> Option<&'static str> {
         Literal(_) => Some("consider using `str::contains`"),
         Alternation(ref exprs) => {
             if exprs.iter().all(|e| matches!(e.kind(), Empty)) {
-                Some("the regex is unlikely to be useful as it is")
-            } else {
                 None
+            } else {
+                Some("the regex is unlikely to be useful as it is")
             }
         },
         Concat(ref exprs) => match (exprs[0].kind(), exprs[exprs.len() - 1].kind()) {
