@@ -58,13 +58,7 @@ pub fn check(
                 close_parens += 1;
             }
         }
-        while close_parens < open_parens
-            && let Some(tmp_word) = orig_word.get(size_diff..=(word.len() + size_diff))
-            && tmp_word.ends_with(')')
-        {
-            word = tmp_word;
-            close_parens += 1;
-        }
+        
 
         // We'll use this offset to calculate the span to lint.
         let fragment_offset = word.as_ptr() as usize - text.as_ptr() as usize;
