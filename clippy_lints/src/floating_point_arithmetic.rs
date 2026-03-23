@@ -209,16 +209,16 @@ fn get_integer_from_float_constant(value: &Constant<'_>) -> Option<i32> {
     match value {
         F32(num) if num.fract() == 0.0 => {
             if (-16_777_215.0..16_777_216.0).contains(num) {
-                Some(num.round() as i32)
-            } else {
                 None
+            } else {
+                Some(num.round() as i32)
             }
         },
         F64(num) if num.fract() == 0.0 => {
             if (-2_147_483_648.0..2_147_483_648.0).contains(num) {
-                Some(num.round() as i32)
-            } else {
                 None
+            } else {
+                Some(num.round() as i32)
             }
         },
         _ => None,
