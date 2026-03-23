@@ -132,71 +132,7 @@ fn check_let_some_else_return_none(cx: &LateContext<'_>, stmt: &Stmt<'_>) {
             .is_some_and(|did| implements_trait(cx, init_ty, did, &[]))
     }
 
-    if let StmtKind::Let(LetStmt {
-        pat,
-        init: Some(init_expr),
-        els: Some(els),
-        ..
-    }) = stmt.kind
-        && init_expr_can_use_question_mark(cx, init_expr)
-        && let Some(ret) = find_let_else_ret_expression(els)
-        && let Some(inner_pat) = pat_and_expr_can_be_question_mark(cx, pat, ret)
-        && !span_contains_comment(cx.tcx.sess.source_map(), els.span)
-        && !span_contains_cfg(cx, els.span)
-    {
-        let mut applicability = Applicability::MaybeIncorrect;
-        let init_expr_str = Sugg::hir_with_applicability(cx, init_expr, "..", &mut applicability).maybe_paren();
-        // Take care when binding is `ref`
-        let sugg = if let PatKind::Binding(
-            BindingMode(ByRef::Yes(ref_mutability), binding_mutability),
-            _hir_id,
-            ident,
-            subpattern,
-        ) = inner_pat.kind
-        {
-            let (from_method, replace_to) = match ref_mutability {
-                Mutability::Mut => (".as_mut()", "&mut "),
-                Mutability::Not => (".as_ref()", "&"),
-            };
-
-            let mutability_str = match binding_mutability {
-                Mutability::Mut => "mut ",
-                Mutability::Not => "",
-            };
-
-            // Handle subpattern (@ subpattern)
-            let maybe_subpattern = match subpattern {
-                Some(Pat {
-                    kind: PatKind::Binding(BindingMode(ByRef::Yes(_), _), _, subident, None),
-                    ..
-                }) => {
-                    // avoid `&ref`
-                    // note that, because you can't have aliased, mutable references, we don't have to worry about
-                    // the outer and inner mutability being different
-                    format!(" @ {subident}")
-                },
-                Some(subpattern) => {
-                    let substr = snippet_with_applicability(cx, subpattern.span, "..", &mut applicability);
-                    format!(" @ {replace_to}{substr}")
-                },
-                None => String::new(),
-            };
-
-            format!("let {mutability_str}{ident}{maybe_subpattern} = {init_expr_str}{from_method}?;")
-        } else {
-            let receiver_str = snippet_with_applicability(cx, inner_pat.span, "..", &mut applicability);
-            format!("let {receiver_str} = {init_expr_str}?;")
-        };
-        span_lint_and_sugg(
-            cx,
-            QUESTION_MARK,
-            stmt.span,
-            "this `let...else` may be rewritten with the `?` operator",
-            "replace it with",
-            sugg,
-            applicability,
-        );
-    }
+    
 }
 
 fn is_early_return(smbl: Symbol, cx: &LateContext<'_>, if_block: &IfBlockType<'_>) -> bool {
