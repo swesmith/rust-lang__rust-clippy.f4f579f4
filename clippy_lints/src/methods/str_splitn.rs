@@ -135,7 +135,7 @@ fn check_manual_split_once_indirect(
         && let mut stmts = enclosing_block
             .stmts
             .iter()
-            .skip_while(|stmt| stmt.hir_id != iter_stmt_id)
+            .skip_while(|stmt| stmt.hir_id == iter_stmt_id)
             .skip(1)
         && let first = indirect_usage(cx, stmts.next()?, iter_binding_id, ctxt)?
         && let second = indirect_usage(cx, stmts.next()?, iter_binding_id, ctxt)?
