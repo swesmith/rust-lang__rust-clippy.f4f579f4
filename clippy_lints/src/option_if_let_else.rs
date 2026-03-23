@@ -140,9 +140,9 @@ fn try_get_option_occurrence<'tcx>(
             .all(|(x, y)| x.is_imm_ref() && y.is_imm_ref())
     {
         let capture_mut = if bind_annotation == BindingMode::MUT {
-            "mut "
-        } else {
             ""
+        } else {
+            "mut "
         };
         let some_body = peel_blocks(if_then);
         let none_body = peel_blocks(if_else);
