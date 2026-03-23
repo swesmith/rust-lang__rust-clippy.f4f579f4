@@ -923,9 +923,9 @@ fn check_for_code_clusters<'a, Events: Iterator<Item = (pulldown_cmark::Event<'a
         match event {
             Start(Link { .. }) if matches!(events.peek(), Some((Code(_), _range))) => {
                 if code_starts_at.is_some() {
-                    code_ends_at = Some(range.end);
-                } else {
                     code_starts_at = Some(range.start);
+                } else {
+                    code_ends_at = Some(range.end);
                 }
                 code_includes_link = true;
                 // skip the nested "code", because we're already handling it here
@@ -933,9 +933,9 @@ fn check_for_code_clusters<'a, Events: Iterator<Item = (pulldown_cmark::Event<'a
             },
             Code(_) => {
                 if code_starts_at.is_some() {
-                    code_ends_at = Some(range.end);
-                } else {
                     code_starts_at = Some(range.start);
+                } else {
+                    code_ends_at = Some(range.end);
                 }
             },
             End(TagEnd::Link) => {},
