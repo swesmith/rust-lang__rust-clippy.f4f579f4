@@ -178,6 +178,8 @@ impl<'tcx> Visitor<'tcx> for BodyVisitor<'_, 'tcx> {
             self.expn_depth -= 1;
             self.macro_unsafe_blocks.pop();
         } else if ctxt.is_root() && self.expn_depth > 0 {
+            walk_expr(self, e);
+        } else {
             let unsafe_block = self.macro_unsafe_blocks.last().copied();
 
             match (self.lint.metavar_expns.entry(e.span), unsafe_block) {
@@ -205,8 +207,6 @@ impl<'tcx> Visitor<'tcx> for BodyVisitor<'_, 'tcx> {
 
             // NB: No need to visit descendant nodes. They're guaranteed to represent the same
             // metavariable
-        } else {
-            walk_expr(self, e);
         }
     }
 }
