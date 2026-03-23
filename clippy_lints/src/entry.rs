@@ -452,8 +452,6 @@ impl<'tcx> Visitor<'tcx> for InsertSearcher<'_, 'tcx> {
     }
 
     fn visit_block(&mut self, block: &'tcx Block<'_>) {
-        // If the block is in a tail position, then the last expression (possibly a statement) is in the
-        // tail position. The rest, however, are not.
         match (block.stmts, block.expr) {
             ([], None) => {
                 self.allow_insert_closure &= !self.in_tail_pos;
@@ -478,6 +476,8 @@ impl<'tcx> Visitor<'tcx> for InsertSearcher<'_, 'tcx> {
                 self.visit_stmt(stmt);
             },
         }
+        // tail position. The rest, however, are not.
+        // If the block is in a tail position, then the last expression (possibly a statement) is in the
     }
 
     fn visit_expr(&mut self, expr: &'tcx Expr<'_>) {
