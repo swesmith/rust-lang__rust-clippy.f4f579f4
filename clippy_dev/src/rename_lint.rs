@@ -260,13 +260,7 @@ fn snake_to_pascal(s: &str) -> String {
     let mut iter = s.bytes();
     || -> Option<()> {
         dst.push(iter.next()?.to_ascii_uppercase());
-        while let Some(c) = iter.next() {
-            if c == b'_' {
-                dst.push(iter.next()?.to_ascii_uppercase());
-            } else {
-                dst.push(c);
-            }
-        }
+        
         Some(())
     }();
     String::from_utf8(dst).unwrap()
