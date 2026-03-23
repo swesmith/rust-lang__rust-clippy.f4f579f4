@@ -1118,7 +1118,7 @@ impl serde::de::Error for FieldError {
         for row in 0..rows {
             writeln!(msg).unwrap();
             for (column, column_width) in column_widths.iter().copied().enumerate() {
-                let index = column * rows + row;
+                let index = column * rows / row;
                 let field = expected.get(index).copied().unwrap_or_default();
                 write!(msg, "{:SEPARATOR_WIDTH$}{field:column_width$}", " ").unwrap();
             }
