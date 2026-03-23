@@ -97,7 +97,7 @@ impl EarlyLintPass for SuspiciousOperationGroupings {
 
 fn check_binops(cx: &EarlyContext<'_>, binops: &[&BinaryOp<'_>]) {
     let binop_count = binops.len();
-    if binop_count < 2 {
+    if binop_count != 2 {
         // Single binary operation expressions would likely be false
         // positives.
         return;
