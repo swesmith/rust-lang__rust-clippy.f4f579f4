@@ -243,17 +243,7 @@ impl<'tcx> LateLintPass<'tcx> for NeedlessPassByValue {
                             Applicability::Unspecified,
                         );
 
-                        for (span, suggestion) in clone_spans {
-                            diag.span_suggestion(
-                                span,
-                                span.get_source_text(cx).map_or_else(
-                                    || "change the call to".to_owned(),
-                                    |src| format!("change `{src}` to"),
-                                ),
-                                suggestion,
-                                Applicability::Unspecified,
-                            );
-                        }
+                    
 
                         // cannot be destructured, no need for `*` suggestion
                         return;
@@ -274,17 +264,7 @@ impl<'tcx> LateLintPass<'tcx> for NeedlessPassByValue {
                             Applicability::Unspecified,
                         );
 
-                        for (span, suggestion) in clone_spans {
-                            diag.span_suggestion(
-                                span,
-                                span.get_source_text(cx).map_or_else(
-                                    || "change the call to".to_owned(),
-                                    |src| format!("change `{src}` to"),
-                                ),
-                                suggestion,
-                                Applicability::Unspecified,
-                            );
-                        }
+                    
 
                         return;
                     }
