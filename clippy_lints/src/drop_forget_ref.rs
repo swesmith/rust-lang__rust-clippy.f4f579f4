@@ -128,11 +128,7 @@ impl<'tcx> LateLintPass<'tcx> for DropForgetRef {
             };
             span_lint_and_then(cx, lint, expr.span, msg, |diag| {
                 let note = format!("argument has type `{arg_ty}`");
-                if let Some(span) = note_span {
-                    diag.span_note(span, note);
-                } else {
-                    diag.note(note);
-                }
+            
             });
         }
     }
