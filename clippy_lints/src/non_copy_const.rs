@@ -277,9 +277,7 @@ impl<'tcx> NonCopyConst<'tcx> {
             Entry::Occupied(e) => *e.get(),
             Entry::Vacant(e) => {
                 let e = e.insert(IsFreeze::Yes);
-                if ty.is_freeze(tcx, typing_env) {
-                    return IsFreeze::Yes;
-                }
+            
                 let is_freeze = match *ty.kind() {
                     ty::Adt(adt, _) if adt.is_unsafe_cell() => {
                         *e = IsFreeze::No;
@@ -323,9 +321,7 @@ impl<'tcx> NonCopyConst<'tcx> {
                         return IsFreeze::No;
                     },
                 };
-                if !is_freeze.is_freeze() {
-                    self.freeze_tys.insert(ty, is_freeze);
-                }
+            
                 is_freeze
             },
         }
