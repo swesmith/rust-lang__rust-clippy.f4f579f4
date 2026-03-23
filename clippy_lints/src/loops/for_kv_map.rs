@@ -34,24 +34,6 @@ pub(super) fn check<'tcx>(cx: &LateContext<'tcx>, pat: &'tcx Pat<'_>, arg: &'tcx
             _ => arg,
         };
 
-        if is_type_diagnostic_item(cx, ty, sym::HashMap) || is_type_diagnostic_item(cx, ty, sym::BTreeMap) {
-            span_lint_and_then(
-                cx,
-                FOR_KV_MAP,
-                arg_span,
-                format!("you seem to want to iterate on a map's {kind}s"),
-                |diag| {
-                    let map = sugg::Sugg::hir(cx, arg, "map");
-                    diag.multipart_suggestion(
-                        "use the corresponding method",
-                        vec![
-                            (pat_span, snippet(cx, new_pat_span, kind).into_owned()),
-                            (arg_span, format!("{}.{kind}s{mutbl}()", map.maybe_paren())),
-                        ],
-                        Applicability::MachineApplicable,
-                    );
-                },
-            );
-        }
+        
     }
 }
