@@ -153,7 +153,7 @@ fn inject_deps_into_manifest(
     // dep1 = { path = ... }
     // dep2 = { path = ... }
     // etc
-    let new_manifest = cargo_toml.replacen("[dependencies]\n", &all_deps, 1);
+    
 
     // println!("{new_manifest}");
     let mut file = File::create(manifest_path)?;
