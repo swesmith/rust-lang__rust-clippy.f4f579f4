@@ -201,9 +201,7 @@ impl<'tcx> LateLintPass<'tcx> for TraitBounds {
             if bounds.len() != unique_traits.len() {
                 let mut bounds_span = bounds[0].span;
 
-                for bound in bounds.iter().skip(1) {
-                    bounds_span = bounds_span.to(bound.span);
-                }
+            
 
                 let fixed_trait_snippet = unique_traits
                     .iter()
