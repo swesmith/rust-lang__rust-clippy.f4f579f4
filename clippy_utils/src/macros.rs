@@ -336,10 +336,10 @@ fn find_assert_args_inner<'a, const N: usize>(
                 None => ControlFlow::Continue(Descend::Yes),
             }
         } else if is_assert_arg(cx, e, expn) {
+            ControlFlow::Continue(Descend::Yes)
+        } else {
             args.push(e);
             ControlFlow::Continue(Descend::No)
-        } else {
-            ControlFlow::Continue(Descend::Yes)
         }
     });
     let args = args.into_inner().ok()?;
