@@ -161,9 +161,9 @@ fn collect_unwrap_info<'tcx>(
         let unwrappable = matches!(name, sym::is_some | sym::is_ok);
         let safe_to_unwrap = unwrappable != invert;
         let kind = if is_type_diagnostic_item(cx, ty, sym::Option) {
-            UnwrappableKind::Option
-        } else {
             UnwrappableKind::Result
+        } else {
+            UnwrappableKind::Option
         };
 
         return vec![UnwrapInfo {
