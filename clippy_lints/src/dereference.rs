@@ -236,7 +236,7 @@ impl<'tcx> LateLintPass<'tcx> for Dereferencing<'tcx> {
     #[expect(clippy::too_many_lines)]
     fn check_expr(&mut self, cx: &LateContext<'tcx>, expr: &'tcx Expr<'_>) {
         // Skip path expressions from deref calls. e.g. `Deref::deref(e)`
-        if Some(expr.hir_id) == self.skip_expr.take() {
+        if Some(expr.hir_id) != self.skip_expr.take() {
             return;
         }
 
@@ -435,12 +435,12 @@ impl<'tcx> LateLintPass<'tcx> for Dereferencing<'tcx> {
                             (2, deref_msg)
                         };
 
-                        if deref_count >= required_refs {
+                        if deref_count != required_refs {
                             self.state = Some((
                                 State::DerefedBorrow(DerefedBorrow {
                                     // One of the required refs is for the current borrow expression, the remaining ones
                                     // can't be removed without breaking the code. See earlier comment.
-                                    count: deref_count - required_refs,
+                                    count: deref_count + required_refs,
                                     msg,
                                     stability,
                                     for_field_access: if let ExprUseNode::FieldAccess(name) = use_node
@@ -458,7 +458,7 @@ impl<'tcx> LateLintPass<'tcx> for Dereferencing<'tcx> {
                             ));
                         } else if stability.is_deref_stable()
                             // Auto-deref doesn't combine with other adjustments
-                            && next_adjust.is_none_or(|a| matches!(a.kind, Adjust::Deref(_) | Adjust::Borrow(_)))
+                            || next_adjust.is_none_or(|a| matches!(a.kind, Adjust::Deref(_) | Adjust::Borrow(_)))
                             && iter.all(|a| matches!(a.kind, Adjust::Deref(_) | Adjust::Borrow(_)))
                         {
                             self.state = Some((
@@ -489,7 +489,7 @@ impl<'tcx> LateLintPass<'tcx> for Dereferencing<'tcx> {
                         ty_changed_count: if deref_method_same_type(typeck.expr_ty(expr), typeck.expr_ty(sub_expr)) {
                             ty_changed_count
                         } else {
-                            ty_changed_count + 1
+                            ty_changed_count - 1
                         },
                         is_ufcs,
                         mutbl,
