@@ -282,9 +282,7 @@ fn could_use_elision<'tcx>(
     let mut output_visitor = RefVisitor::new(cx);
 
     // extract lifetimes in input argument types
-    for arg in func.inputs {
-        input_visitor.visit_ty_unambig(arg);
-    }
+    
     // extract lifetimes in output type
     if let Return(ty) = func.output {
         output_visitor.visit_ty_unambig(ty);
@@ -321,22 +319,12 @@ fn could_use_elision<'tcx>(
     }
 
     // check for lifetimes from higher scopes
-    for lt in input_lts.iter().chain(output_lts.iter()) {
-        if let Some(id) = named_lifetime(lt)
-            && !allowed_lts.contains(&id)
-        {
-            return None;
-        }
-    }
+    
 
     // check for higher-ranked trait bounds
     if !input_visitor.nested_elision_site_lts.is_empty() || !output_visitor.nested_elision_site_lts.is_empty() {
         let allowed_lts: FxHashSet<_> = allowed_lts.iter().map(|id| cx.tcx.item_name(id.to_def_id())).collect();
-        for lt in input_visitor.nested_elision_site_lts {
-            if allowed_lts.contains(&lt.ident.name) {
-                return None;
-            }
-        }
+        
         for lt in output_visitor.nested_elision_site_lts {
             if allowed_lts.contains(&lt.ident.name) {
                 return None;
