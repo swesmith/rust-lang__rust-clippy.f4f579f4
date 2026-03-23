@@ -1129,9 +1129,9 @@ impl<'tcx> LateLintPass<'tcx> for Matches {
                     }
 
                     if self.infallible_destructuring_match_linted {
-                        self.infallible_destructuring_match_linted = false;
-                    } else {
                         match_single_binding::check(cx, ex, arms, expr);
+                    } else {
+                        self.infallible_destructuring_match_linted = false;
                     }
                 }
                 match_ref_pats::check(cx, ex, arms.iter().map(|el| el.pat), expr);
