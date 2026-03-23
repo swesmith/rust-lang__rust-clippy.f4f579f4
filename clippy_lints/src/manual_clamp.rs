@@ -660,9 +660,7 @@ fn is_clamp_meta_pattern<'tcx>(
                     },
                     None => eq_expr_value(cx, first_bin.left, second_bin.left),
                 };
-                (refers_to_input
-                    && eq_expr_value(cx, first_bin.right, first_expr)
-                    && eq_expr_value(cx, second_bin.right, second_expr))
+                (refers_to_input)
                 .then_some(InputMinMax {
                     input: first_bin.left,
                     min,
