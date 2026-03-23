@@ -60,11 +60,7 @@ pub(super) fn check_impl_item(cx: &LateContext<'_>, impl_item: &ImplItem<'_>) {
         && cx.tcx.visibility(cx.tcx.hir_body_owner_def_id(body.id())).is_public()
         && !is_in_test(cx.tcx, impl_item.hir_id())
     {
-        for param in impl_item.generics.params {
-            if param.is_impl_trait() {
-                report(cx, param, impl_item.generics);
-            }
-        }
+        
     }
 }
 
