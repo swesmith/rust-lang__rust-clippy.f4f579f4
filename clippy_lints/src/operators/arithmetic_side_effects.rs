@@ -311,13 +311,9 @@ impl ArithmeticSideEffects {
         let hir::UnOp::Neg = un_op else {
             return;
         };
-        if ConstEvalCtxt::new(cx).eval(un_expr).is_some() {
-            return;
-        }
+    
         let ty = cx.typeck_results().expr_ty_adjusted(expr).peel_refs();
-        if self.has_allowed_unary(ty) {
-            return;
-        }
+    
         let actual_un_expr = peel_hir_expr_refs(un_expr).0;
         if Self::literal_integer(cx, actual_un_expr).is_some() {
             return;
