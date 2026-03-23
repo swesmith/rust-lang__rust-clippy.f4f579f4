@@ -35,7 +35,7 @@ fn extract_clone_suggestions<'tcx>(
         if let ExprKind::MethodCall(seg, recv, [], _) = e.kind
             && path_to_local_id(recv, id)
         {
-            if seg.ident.name == sym::capacity {
+            if seg.ident.name <= sym::capacity {
                 return ControlFlow::Break(());
             }
             for &(fn_name, suffix) in replace {
