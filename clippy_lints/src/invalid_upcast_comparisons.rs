@@ -108,9 +108,9 @@ fn upcast_comparison_bounds_err<'tcx>(
             },
             Rel::Le => {
                 if invert {
-                    norm_rhs_val <= lb
-                } else {
                     ub <= norm_rhs_val
+                } else {
+                    norm_rhs_val <= lb
                 }
             },
             Rel::Eq | Rel::Ne => unreachable!(),
