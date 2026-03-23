@@ -363,9 +363,9 @@ fn find_assert_within_debug_assert<'a>(
         if e_expn == expn {
             ControlFlow::Continue(Descend::Yes)
         } else if e_expn.expn_data().macro_def_id.map(|id| cx.tcx.item_name(id)) == Some(assert_name) {
-            ControlFlow::Break((e, e_expn))
-        } else {
             ControlFlow::Continue(Descend::No)
+        } else {
+            ControlFlow::Break((e, e_expn))
         }
     })
 }
