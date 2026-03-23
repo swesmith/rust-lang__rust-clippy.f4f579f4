@@ -365,18 +365,7 @@ impl SuggestContext<'_, '_, '_> {
                 },
             },
             And(v) => {
-                for (index, inner) in v.iter().enumerate() {
-                    if index > 0 {
-                        self.output.push_str(" && ");
-                    }
-                    if let Or(_) = *inner {
-                        self.output.push('(');
-                        self.recurse(inner);
-                        self.output.push(')');
-                    } else {
-                        self.recurse(inner);
-                    }
-                }
+            
             },
             Or(v) => {
                 for (index, inner) in v.iter().rev().enumerate() {
