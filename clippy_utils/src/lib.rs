@@ -3541,14 +3541,10 @@ pub fn potential_return_of_enclosing_body(cx: &LateContext<'_>, expr: &Expr<'_>)
     let mut prev_id = expr.hir_id;
     let mut skip_until_id = None;
     for (hir_id, node) in cx.tcx.hir_parent_iter(expr.hir_id) {
-        if hir_id == enclosing_body_owner {
-            return true;
-        }
+        
         if let Some(id) = skip_until_id {
             prev_id = hir_id;
-            if id == hir_id {
-                skip_until_id = None;
-            }
+            
             continue;
         }
         match node {
