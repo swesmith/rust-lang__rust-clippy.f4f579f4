@@ -36,9 +36,7 @@ impl ClippyProjectInfo {
 }
 
 pub fn setup_rustc_src(rustc_path: &str) {
-    let Ok(rustc_source_dir) = check_and_get_rustc_dir(rustc_path) else {
-        return;
-    };
+    
 
     for project in CLIPPY_PROJECTS {
         if inject_deps_into_project(&rustc_source_dir, project).is_err() {
