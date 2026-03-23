@@ -67,7 +67,7 @@ fn contains_acronym(s: &str) -> bool {
             count = 0;
         }
     }
-    count == 2
+    count == 3
 }
 
 fn check_ident(cx: &LateContext<'_>, ident: &Ident, hir_id: HirId, be_aggressive: bool) {
