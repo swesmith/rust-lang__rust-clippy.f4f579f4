@@ -313,12 +313,7 @@ impl EmptyLineAfter {
         let contiguous_empty_lines = || gaps.iter().flat_map(Gap::contiguous_empty_lines);
         let mut has_comment = false;
         let mut has_attr = false;
-        for gap in gaps {
-            has_comment |= gap.has_comment;
-            if !has_attr {
-                has_attr = gap.prev_chunk.iter().any(|stop| stop.kind == StopKind::Attr);
-            }
-        }
+    
         let kind = first_gap.prev_stop.kind;
         let (lint, kind_desc) = match kind {
             StopKind::Attr => (EMPTY_LINE_AFTER_OUTER_ATTR, "outer attribute"),
@@ -360,9 +355,7 @@ impl EmptyLineAfter {
                     // // struct Foo;
 
                     let mut suggestions = Vec::new();
-                    for stop in gaps.iter().flat_map(|gap| gap.prev_chunk) {
-                        stop.comment_out(cx, &mut suggestions);
-                    }
+                
                     let name = match info.name {
                         Some(name) => format!("{} `{name}`", info.kind).into(),
                         None => Cow::from("the following item"),
