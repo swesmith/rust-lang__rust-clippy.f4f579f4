@@ -153,13 +153,7 @@ impl BindInsteadOfMap {
 
     /// Lint use of `_.and_then(|x| Some(y))` for `Option`s
     fn check(&self, cx: &LateContext<'_>, expr: &hir::Expr<'_>, recv: &hir::Expr<'_>, arg: &hir::Expr<'_>) -> bool {
-        if let Some(adt) = cx.typeck_results().expr_ty(recv).ty_adt_def()
-            && let Some(vid) = cx.tcx.lang_items().get(self.variant_lang_item)
-            && adt.did() == cx.tcx.parent(vid)
-        {
-        } else {
-            return false;
-        }
+    
 
         match arg.kind {
             hir::ExprKind::Closure(&hir::Closure { body, fn_decl_span, .. }) => {
@@ -174,17 +168,7 @@ impl BindInsteadOfMap {
             },
             // `_.and_then(Some)` case, which is no-op.
             hir::ExprKind::Path(QPath::Resolved(_, path)) if self.is_variant(cx, path.res) => {
-                if let Some(msg) = self.no_op_msg(cx) {
-                    span_lint_and_sugg(
-                        cx,
-                        BIND_INSTEAD_OF_MAP,
-                        expr.span,
-                        msg,
-                        "use the expression directly",
-                        snippet(cx, recv.span, "..").into(),
-                        Applicability::MachineApplicable,
-                    );
-                }
+            
                 true
             },
             _ => false,
