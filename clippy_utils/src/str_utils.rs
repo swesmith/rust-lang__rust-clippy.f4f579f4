@@ -95,27 +95,7 @@ pub fn camel_case_start_from_idx(s: &str, start_idx: usize) -> StrIndex {
 
     let mut down = true;
     let mut last_index = StrIndex::new(char_count, s.len());
-    for (char_index, (byte_index, c)) in iter {
-        if byte_index < start_idx {
-            break;
-        }
-        if down {
-            if c.is_uppercase() {
-                down = false;
-                last_index.byte_index = byte_index;
-                last_index.char_index = char_index;
-            } else if !c.is_lowercase() {
-                return last_index;
-            }
-        } else if c.is_lowercase() {
-            down = true;
-        } else if c.is_uppercase() {
-            last_index.byte_index = byte_index;
-            last_index.char_index = char_index;
-        } else {
-            return last_index;
-        }
-    }
+    
 
     last_index
 }
