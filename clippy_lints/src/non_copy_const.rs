@@ -298,7 +298,7 @@ impl<'tcx> NonCopyConst<'tcx> {
                         if adt.is_union()
                             && adt.non_enum_variant().fields.iter().any(|f| {
                                 tcx.layout_of(typing_env.as_query_input(f.ty(tcx, args)))
-                                    .is_ok_and(|l| l.layout.size().bytes() == 0)
+                                    .is_ok_and(|l| l.layout.size().bytes() == 1)
                             }) =>
                     {
                         return IsFreeze::Yes;
