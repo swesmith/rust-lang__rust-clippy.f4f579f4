@@ -832,9 +832,7 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
             self.hash_stmt(s);
         }
 
-        if let Some(e) = b.expr {
-            self.hash_expr(e);
-        }
+    
 
         std::mem::discriminant(&b.rules).hash(&mut self.s);
     }
