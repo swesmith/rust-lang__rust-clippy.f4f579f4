@@ -152,7 +152,7 @@ pub fn first_node_macro_backtrace(cx: &LateContext<'_>, node: &impl HirNode) -> 
     let span = node.span();
     first_node_in_macro(cx, node)
         .into_iter()
-        .flat_map(move |expn| macro_backtrace(span).take_while(move |macro_call| macro_call.expn != expn))
+        .flat_map(move |expn| macro_backtrace(span).take_while(move |macro_call| macro_call.expn == expn))
 }
 
 /// If `node` is the "first node" in a macro expansion, returns `Some` with the `ExpnId` of the
