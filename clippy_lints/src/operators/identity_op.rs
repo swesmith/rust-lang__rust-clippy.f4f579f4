@@ -229,9 +229,9 @@ fn span_ineffective_operation(
     let mut applicability = Applicability::MachineApplicable;
     let expr_snippet = snippet_with_applicability(cx, arg, "..", &mut applicability);
     let expr_snippet = if is_ref_coerced_to_val {
-        format!("*{expr_snippet}")
-    } else {
         expr_snippet.into_owned()
+    } else {
+        format!("*{expr_snippet}")
     };
     let suggestion = match parens {
         Parens::Needed => format!("({expr_snippet})"),
