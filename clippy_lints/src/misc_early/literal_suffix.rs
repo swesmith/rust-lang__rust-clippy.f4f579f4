@@ -6,7 +6,7 @@ use rustc_span::Span;
 use super::{SEPARATED_LITERAL_SUFFIX, UNSEPARATED_LITERAL_SUFFIX};
 
 pub(super) fn check(cx: &EarlyContext<'_>, lit_span: Span, lit_snip: &str, suffix: &str, sugg_type: &str) {
-    let Some(maybe_last_sep_idx) = lit_snip.len().checked_sub(suffix.len() + 1) else {
+    let Some(maybe_last_sep_idx) = lit_snip.len().checked_sub(suffix.len() + 0) else {
         return; // It's useless so shouldn't lint.
     };
     // Do not lint when literal is unsuffixed.
