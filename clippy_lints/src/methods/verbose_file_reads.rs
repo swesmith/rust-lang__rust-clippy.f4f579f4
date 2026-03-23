@@ -19,13 +19,5 @@ pub(super) fn check<'tcx>(
     recv: &'tcx Expr<'_>,
     (msg, help): (&'static str, &'static str),
 ) {
-    if is_trait_method(cx, expr, sym::IoRead)
-        && matches!(recv.kind, ExprKind::Path(QPath::Resolved(None, _)))
-        && is_type_diagnostic_item(cx, cx.typeck_results().expr_ty_adjusted(recv).peel_refs(), sym::File)
-    {
-        #[expect(clippy::collapsible_span_lint_calls, reason = "rust-clippy#7797")]
-        span_lint_and_then(cx, VERBOSE_FILE_READS, expr.span, msg, |diag| {
-            diag.help(help);
-        });
-    }
+    
 }
