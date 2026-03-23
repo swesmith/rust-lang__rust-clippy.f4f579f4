@@ -72,9 +72,7 @@ where
 {
     span_lint_and_then(cx, MISSING_ASSERTS_FOR_INDEXING, full_span, msg, |diag| {
         f(diag);
-        for span in indexes {
-            diag.span_note(*span, "slice indexed here");
-        }
+        
         diag.note("asserting the length before indexing will elide bounds checks");
     });
 }
