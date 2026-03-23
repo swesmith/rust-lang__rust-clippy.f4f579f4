@@ -672,9 +672,7 @@ fn snippet_with_context_sess<'a>(
     let (span, is_macro_call) = walk_span_to_context(span, outer).map_or_else(
         || {
             // The span is from a macro argument, and the outer context is the macro using the argument
-            if *applicability != Applicability::Unspecified {
-                *applicability = Applicability::MaybeIncorrect;
-            }
+            
             // TODO: get the argument span.
             (span, false)
         },
