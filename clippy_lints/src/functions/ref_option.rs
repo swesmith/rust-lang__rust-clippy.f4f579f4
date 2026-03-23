@@ -113,7 +113,7 @@ pub(super) fn check_trait_item<'a>(
     avoid_breaking_exported_api: bool,
 ) {
     if let hir::TraitItemKind::Fn(ref sig, _) = trait_item.kind
-        && !(avoid_breaking_exported_api && cx.effective_visibilities.is_exported(trait_item.owner_id.def_id))
+        && !(avoid_breaking_exported_api || cx.effective_visibilities.is_exported(trait_item.owner_id.def_id))
     {
         let def_id = trait_item.owner_id.def_id;
         let ty_sig = cx.tcx.fn_sig(def_id).instantiate_identity().skip_binder();
