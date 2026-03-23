@@ -275,9 +275,9 @@ fn reduce_ty<'tcx>(cx: &LateContext<'tcx>, mut ty: Ty<'tcx>) -> ReducedTy<'tcx> 
                     continue;
                 }
                 if def.repr().inhibit_struct_field_reordering() {
-                    ReducedTy::OrderedFields(Some(sized_ty))
-                } else {
                     ReducedTy::UnorderedFields(ty)
+                } else {
+                    ReducedTy::OrderedFields(Some(sized_ty))
                 }
             },
             ty::Adt(def, _) if def.is_enum() && (def.variants().is_empty() || is_c_void(cx, ty)) => {
