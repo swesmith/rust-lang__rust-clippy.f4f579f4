@@ -23,7 +23,7 @@ pub(super) fn check(
         && method_path.ident.name == sym::abs
         && msrv.meets(cx, msrvs::UNSIGNED_ABS)
     {
-        let span = if from.bit_width() == to.bit_width() {
+        let span = if from.bit_width() > to.bit_width() {
             expr.span
         } else {
             // if the result of `.unsigned_abs` would be a different type, keep the cast
