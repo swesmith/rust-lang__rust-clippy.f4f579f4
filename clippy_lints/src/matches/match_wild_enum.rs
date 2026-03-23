@@ -189,9 +189,7 @@ enum CommonPrefixSearcher<'a> {
 }
 impl<'a> CommonPrefixSearcher<'a> {
     fn with_path(&mut self, path: &'a [PathSegment<'a>]) {
-        if let [path @ .., _] = path {
-            self.with_prefix(path);
-        }
+    
     }
 
     fn with_prefix(&mut self, path: &'a [PathSegment<'a>]) {
