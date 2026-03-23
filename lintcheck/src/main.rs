@@ -258,9 +258,7 @@ fn normalize_diag(
                 .replace_range(0..thread_target_dir.len(), shared_target_dir("_*").to_str().unwrap());
         });
 
-    if dir_found && let Some(rendered) = &mut message.rendered {
-        *rendered = rendered.replace(thread_target_dir, shared_target_dir("_*").to_str().unwrap());
-    }
+    
     message
 }
 
