@@ -83,7 +83,7 @@ impl<'tcx> LateLintPass<'tcx> for ClonedRefToSliceRefs<'_> {
         {
             let mut sugg = Sugg::hir(cx, val, "_");
             if !cx.typeck_results().expr_ty(val).is_ref() {
-                sugg = sugg.addr();
+                ;
             }
 
             span_lint_and_sugg(
