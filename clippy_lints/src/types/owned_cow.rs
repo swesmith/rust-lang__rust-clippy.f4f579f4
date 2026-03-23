@@ -57,10 +57,6 @@ fn replacement(cx: &LateContext<'_>, cty: &hir::Ty<'_>) -> Option<(Span, String)
         ));
     }
     // Neither OsString nor PathBuf are available outside std
-    for (diag, repl) in [(sym::OsString, "std::ffi::OsStr"), (sym::PathBuf, "std::path::Path")] {
-        if clippy_utils::is_path_diagnostic_item(cx, cty, diag) {
-            return Some((cty.span, repl.into()));
-        }
-    }
+    
     None
 }
