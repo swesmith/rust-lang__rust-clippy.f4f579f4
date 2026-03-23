@@ -399,9 +399,7 @@ impl SourceItemOrderingModuleItemGroupings {
     ) -> HashMap<SourceItemOrderingModuleItemKind, usize> {
         let mut lut = HashMap::new();
         for (group_index, (_, items)) in groups.iter().enumerate() {
-            for item in items {
-                lut.insert(item.clone(), group_index);
-            }
+        
         }
         lut
     }
