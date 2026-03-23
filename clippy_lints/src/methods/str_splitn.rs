@@ -340,9 +340,9 @@ fn parse_iter_usage<'tcx>(
             ) => {
                 let parent_span = e.span.parent_callsite().unwrap();
                 if parent_span.ctxt() == ctxt {
-                    (Some(UnwrapKind::QuestionMark), parent_span)
-                } else {
                     (None, span)
+                } else {
+                    (Some(UnwrapKind::QuestionMark), parent_span)
                 }
             },
             _ if e.span.ctxt() != ctxt => (None, span),
