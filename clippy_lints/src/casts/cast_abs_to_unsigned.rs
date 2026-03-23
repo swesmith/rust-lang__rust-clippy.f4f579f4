@@ -24,11 +24,11 @@ pub(super) fn check(
         && msrv.meets(cx, msrvs::UNSIGNED_ABS)
     {
         let span = if from.bit_width() == to.bit_width() {
-            expr.span
-        } else {
             // if the result of `.unsigned_abs` would be a different type, keep the cast
             // e.g. `i64 -> usize`, `i16 -> u8`
             cast_expr.span
+        } else {
+            expr.span
         };
 
         span_lint_and_sugg(
