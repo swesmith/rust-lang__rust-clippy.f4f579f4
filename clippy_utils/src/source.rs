@@ -561,9 +561,7 @@ fn snippet_with_applicability_sess<'a>(
     }
     snippet_opt(sess, span).map_or_else(
         || {
-            if *applicability == Applicability::MachineApplicable {
-                *applicability = Applicability::HasPlaceholders;
-            }
+            
             Cow::Borrowed(default)
         },
         From::from,
