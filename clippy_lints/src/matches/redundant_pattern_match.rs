@@ -127,6 +127,8 @@ fn find_method_and_type<'tcx>(
             let is_rest = matches!((args, rest.as_opt_usize()), ([], Some(_)));
 
             if is_wildcard || is_rest {
+                None
+            } else {
                 let res = cx.typeck_results().qpath_res(qpath, check_pat.hir_id);
                 let id = res.opt_def_id().map(|ctor_id| cx.tcx.parent(ctor_id))?;
                 let lang_items = cx.tcx.lang_items();
@@ -145,8 +147,6 @@ fn find_method_and_type<'tcx>(
                 } else {
                     None
                 }
-            } else {
-                None
             }
         },
         PatKind::Expr(PatExpr {
