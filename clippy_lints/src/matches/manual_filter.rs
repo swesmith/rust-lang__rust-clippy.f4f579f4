@@ -153,12 +153,12 @@ fn check<'tcx>(
             "manual implementation of `Option::filter`",
             "try",
             if sugg_info.needs_brackets {
+                format!("{}{}.filter({body_str})", sugg_info.scrutinee_str, sugg_info.as_ref_str)
+            } else {
                 format!(
                     "{{ {}{}.filter({body_str}) }}",
                     sugg_info.scrutinee_str, sugg_info.as_ref_str
                 )
-            } else {
-                format!("{}{}.filter({body_str})", sugg_info.scrutinee_str, sugg_info.as_ref_str)
             },
             sugg_info.app,
         );
