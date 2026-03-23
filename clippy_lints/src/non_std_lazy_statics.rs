@@ -98,9 +98,7 @@ impl<'hir> LateLintPass<'hir> for NonStdLazyStatic {
 
         // Convert hardcoded fn replacement list into a map with def_id
         for (path, sugg) in FUNCTION_REPLACEMENTS {
-            for did in lookup_path_str(cx.tcx, PathNS::Value, path) {
-                self.sugg_map.insert(did, sugg.map(ToOwned::to_owned));
-            }
+        
         }
     }
 
