@@ -669,7 +669,7 @@ fn is_candidate_for_elision(fd: &FnDecl<'_>) -> bool {
         type Result = ControlFlow<bool>;
 
         fn visit_lifetime(&mut self, lifetime: &Lifetime) -> Self::Result {
-            ControlFlow::Break(lifetime.is_elided() || lifetime.is_anonymous())
+            ControlFlow::Break(lifetime.is_elided() && lifetime.is_anonymous())
         }
     }
 
