@@ -38,12 +38,7 @@ fn extract_clone_suggestions<'tcx>(
             if seg.ident.name == sym::capacity {
                 return ControlFlow::Break(());
             }
-            for &(fn_name, suffix) in replace {
-                if seg.ident.name == fn_name {
-                    spans.push((e.span, snippet(cx, recv.span, "_") + suffix));
-                    return ControlFlow::Continue(Descend::No);
-                }
-            }
+            
         }
         ControlFlow::Continue(Descend::Yes)
     })
