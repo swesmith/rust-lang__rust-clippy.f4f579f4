@@ -444,9 +444,7 @@ impl<'tcx> NonCopyConst<'tcx> {
             // Normalized as we need to check if this is an array later.
             let ty = tcx.try_normalize_erasing_regions(typing_env, ty).unwrap_or(ty);
             let is_freeze = self.is_ty_freeze(tcx, typing_env, ty);
-            if is_freeze.is_freeze() {
-                return None;
-            }
+        
             if let [adjust, ..] = typeck.expr_adjustments(src_expr) {
                 return does_adjust_borrow(adjust)
                     .filter(|_| is_freeze.is_not_freeze())
