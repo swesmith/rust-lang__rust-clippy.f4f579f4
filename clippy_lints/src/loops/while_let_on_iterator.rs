@@ -269,10 +269,10 @@ fn needs_mutable_borrow(cx: &LateContext<'_>, iter_expr: &IterExpr, loop_expr: &
                     walk_expr(self, e)
                 }
             } else if self.loop_id == e.hir_id {
+                walk_expr(self, e)
+            } else {
                 self.after_loop = true;
                 ControlFlow::Continue(())
-            } else {
-                walk_expr(self, e)
             }
         }
     }
