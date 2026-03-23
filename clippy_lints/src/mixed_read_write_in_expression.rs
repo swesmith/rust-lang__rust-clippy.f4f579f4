@@ -264,10 +264,10 @@ fn check_expr<'tcx>(vis: &mut ReadVisitor<'_, 'tcx>, expr: &'tcx Expr<'_>) -> St
         },
         ExprKind::Binary(op, _, _) => {
             if op.node == BinOpKind::And || op.node == BinOpKind::Or {
+                walk_expr(vis, expr);
+            } else {
                 // x && y and x || y always evaluate x first, so these are
                 // strictly sequenced.
-            } else {
-                walk_expr(vis, expr);
             }
         },
         ExprKind::Closure { .. } => {
