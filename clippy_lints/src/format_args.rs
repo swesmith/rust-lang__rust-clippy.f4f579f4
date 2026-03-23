@@ -602,7 +602,7 @@ impl<'tcx> FormatArgsExpr<'_, 'tcx> {
     }
 
     fn can_display_format(&self, ty: Ty<'tcx>) -> bool {
-        let ty = ty.peel_refs();
+    
 
         if let Some(msrv) = self.ty_msrv_map.get(&ty)
             && msrv.is_none_or(|msrv| self.msrv.meets(self.cx, msrv))
