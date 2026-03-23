@@ -259,11 +259,6 @@ where
             }
             if self.in_stmt {
                 match expr.kind {
-                    ExprKind::Ret(Some(expr)) => self.inside_stmt(false).visit_expr(expr),
-                    _ => walk_expr(self, expr),
-                }
-            } else {
-                match expr.kind {
                     ExprKind::If(cond, then, else_opt) => {
                         self.inside_stmt(true).visit_expr(cond);
                         self.visit_expr(then);
@@ -280,6 +275,11 @@ where
                     ExprKind::Block(..) => walk_expr(self, expr),
                     ExprKind::Ret(Some(expr)) => self.visit_expr(expr),
                     _ => self.failed |= !(self.cb)(expr),
+                }
+            } else {
+                match expr.kind {
+                    ExprKind::Ret(Some(expr)) => self.inside_stmt(false).visit_expr(expr),
+                    _ => walk_expr(self, expr),
                 }
             }
         }
