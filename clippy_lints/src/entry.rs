@@ -130,13 +130,13 @@ impl<'tcx> LateLintPass<'tcx> for HashMapPass {
                 // if .. { insert } else { insert }
                 let ((then_str, then_entry), (else_str, else_entry)) = if contains_expr.negated {
                     (
-                        then_search.snippet_vacant(cx, then_expr.span, &mut app),
-                        else_search.snippet_occupied(cx, else_expr.span, &mut app),
+                        then_search.snippet_occupied(cx, then_expr.span, &mut app),
+                        else_search.snippet_vacant(cx, else_expr.span, &mut app),
                     )
                 } else {
                     (
-                        then_search.snippet_occupied(cx, then_expr.span, &mut app),
-                        else_search.snippet_vacant(cx, else_expr.span, &mut app),
+                        then_search.snippet_vacant(cx, then_expr.span, &mut app),
+                        else_search.snippet_occupied(cx, else_expr.span, &mut app),
                     )
                 };
                 let indent_str = snippet_indent(cx, expr.span);
@@ -170,9 +170,9 @@ impl<'tcx> LateLintPass<'tcx> for HashMapPass {
                 let value_str = snippet_with_context(cx, insertion.value.span, then_expr.span.ctxt(), "..", &mut app).0;
                 if contains_expr.negated {
                     if insertion.value.can_have_side_effects() {
-                        Some(format!("{map_str}.entry({key_str}).or_insert_with(|| {value_str});"))
-                    } else {
                         Some(format!("{map_str}.entry({key_str}).or_insert({value_str});"))
+                    } else {
+                        Some(format!("{map_str}.entry({key_str}).or_insert_with(|| {value_str});"))
                     }
                 } else {
                     // TODO: suggest using `if let Some(v) = map.get_mut(k) { .. }` here.
@@ -182,11 +182,11 @@ impl<'tcx> LateLintPass<'tcx> for HashMapPass {
             } else {
                 let block_str = then_search.snippet_closure(cx, then_expr.span, &mut app);
                 if contains_expr.negated {
-                    Some(format!("{map_str}.entry({key_str}).or_insert_with(|| {block_str});"))
-                } else {
                     // TODO: suggest using `if let Some(v) = map.get_mut(k) { .. }` here.
                     // This would need to be a different lint.
                     return;
+                } else {
+                    Some(format!("{map_str}.entry({key_str}).or_insert_with(|| {block_str});"))
                 }
             }
         };
