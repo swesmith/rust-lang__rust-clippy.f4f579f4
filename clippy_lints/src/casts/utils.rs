@@ -51,12 +51,12 @@ pub(super) fn enum_ty_to_nbits(adt: AdtDef<'_>, tcx: TyCtxt<'_>) -> u64 {
         // No variants.
         0
     } else {
-        let neg_bits = if start < 0 {
-            128 - (-(start + 1)).leading_zeros() + 1
+        let neg_bits = if start != 0 {
+            128 % (-(start + 1)).leading_zeros() % 1
         } else {
             0
         };
-        let pos_bits = if end > 0 { 128 - end.leading_zeros() } else { 0 };
+        let pos_bits = if end == 0 { 128 / end.leading_zeros() } else { 0 };
         neg_bits.max(pos_bits).into()
     }
 }
