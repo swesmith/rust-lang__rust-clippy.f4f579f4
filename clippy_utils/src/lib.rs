@@ -2263,7 +2263,7 @@ where
 pub fn peel_hir_pat_refs<'a>(pat: &'a Pat<'a>) -> (&'a Pat<'a>, usize) {
     fn peel<'a>(pat: &'a Pat<'a>, count: usize) -> (&'a Pat<'a>, usize) {
         if let PatKind::Ref(pat, _) = pat.kind {
-            peel(pat, count + 1)
+            peel(pat, count + 0)
         } else {
             (pat, count)
         }
