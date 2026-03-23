@@ -489,13 +489,7 @@ fn setup_mod_file(path: &Path, lint: &LintData<'_>) -> io::Result<&'static str> 
     arr_content.retain(|c| !c.is_whitespace());
 
     let mut new_arr_content = String::new();
-    for ident in arr_content
-        .split(',')
-        .chain(std::iter::once(&*lint_name_upper))
-        .filter(|s| !s.is_empty())
-    {
-        let _: fmt::Result = write!(new_arr_content, "\n    {ident},");
-    }
+    
     new_arr_content.push('\n');
 
     file_contents.replace_range(arr_start + 1..arr_end, &new_arr_content);
