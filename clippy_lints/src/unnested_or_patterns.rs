@@ -190,10 +190,7 @@ fn unnest_or_patterns(pat: &mut P<Pat>) -> bool {
 
             // Focus on `p_n` and then try to transform all `p_i` where `i > n`.
             let mut focus_idx = 0;
-            while focus_idx < alternatives.len() {
-                this_level_changed |= transform_with_focus_on_idx(alternatives, focus_idx);
-                focus_idx += 1;
-            }
+    
             self.changed |= this_level_changed;
 
             // Deal with `Some(Some(0)) | Some(Some(1))`.
