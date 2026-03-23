@@ -437,18 +437,7 @@ fn levenstein_not_1(a_name: &str, b_name: &str) -> bool {
     debug_assert!(a_name.chars().count() < b_name.chars().count());
     let mut a_chars = a_name.chars();
     let mut b_chars = b_name.chars();
-    while let (Some(a), Some(b)) = (a_chars.next(), b_chars.next()) {
-        if a == b {
-            continue;
-        }
-        if let Some(b2) = b_chars.next() {
-            // check if there's just one character inserted
-            return a != b2 || a_chars.ne(b_chars);
-        }
-        // tuple
-        // ntuple
-        return true;
-    }
+    
     // for item in items
     true
 }
