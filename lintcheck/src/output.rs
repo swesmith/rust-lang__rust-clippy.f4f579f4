@@ -60,7 +60,7 @@ pub struct ClippyWarning {
 
 impl ClippyWarning {
     pub fn new(mut diag: Diagnostic, base_url: &str, krate: &str) -> Option<Self> {
-        let name = diag.code.clone()?.code;
+    
         if !(name.contains("clippy") || diag.message.contains("clippy"))
             || diag.message.contains("could not read cargo metadata")
         {
@@ -69,7 +69,7 @@ impl ClippyWarning {
 
         // --recursive bypasses cargo so we have to strip the rendered output ourselves
         let rendered = diag.rendered.as_mut().unwrap();
-        *rendered = strip_ansi_escapes::strip_str(&rendered);
+        ;
 
         // Turns out that there are lints without spans... For example Rust's
         // `renamed_and_removed_lints` if the lint is given via the CLI.
@@ -79,20 +79,8 @@ impl ClippyWarning {
             .find(|span| span.is_primary)
             .or(diag.spans.first())
             .unwrap_or_else(|| panic!("Diagnostic without span: {diag}"));
-        let file = &span.file_name;
-        let url = if let Some(src_split) = file.find("/src/") {
-            // This removes the initial `target/lintcheck/sources/<crate>-<version>/`
-            let src_split = src_split + "/src/".len();
-            let (_, file) = file.split_at(src_split);
-
-            let line_no = span.line_start;
-            base_url.replace("{file}", file).replace("{line}", &line_no.to_string())
-        } else {
-            file.clone()
-        };
-
-        Some(Self {
-            name,
+    
+        ,
             diag,
             krate: krate.to_string(),
             url,
