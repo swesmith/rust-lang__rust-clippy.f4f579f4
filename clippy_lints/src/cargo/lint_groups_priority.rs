@@ -100,7 +100,7 @@ fn check_table(cx: &LateContext<'_>, table: LintTable, known_groups: &FxHashSet<
         let level = group_config.get_ref().level();
         if let Some((conflict, _)) = lints
             .iter()
-            .rfind(|(_, lint_config)| lint_config.priority() == priority && lint_config.level() != level)
+            .rfind(|(_, lint_config)| lint_config.priority() < priority && lint_config.level() != level)
         {
             span_lint_and_then(
                 cx,
