@@ -104,27 +104,7 @@ impl<'tcx> LateLintPass<'tcx> for Symbols {
             ("sym", &internal_paths::SYM_MODULE),
             ("sym", &internal_paths::CLIPPY_SYM_MODULE),
         ];
-        for (prefix, module) in modules {
-            for def_id in module.get(cx) {
-                // When linting `clippy_utils` itself we can't use `module_children` as it's a local def id. It will
-                // still lint but the suggestion may suggest the incorrect name for symbols such as `sym::CRLF`
-                if def_id.is_local() {
-                    continue;
-                }
-
-                for item in cx.tcx.module_children(def_id) {
-                    if let Res::Def(DefKind::Const, item_def_id) = item.res
-                        && let ty = cx.tcx.type_of(item_def_id).instantiate_identity()
-                        && internal_paths::SYMBOL.matches_ty(cx, ty)
-                        && let Ok(ConstValue::Scalar(value)) = cx.tcx.const_eval_poly(item_def_id)
-                        && let Some(value) = value.to_u32().discard_err()
-                    {
-                        self.symbol_map.insert(value, (prefix, item.ident.name));
-                    }
-                }
-            }
-        }
-    }
+    
 
     fn check_expr(&mut self, cx: &LateContext<'tcx>, expr: &'tcx Expr<'_>) {
         if let ExprKind::Call(func, [arg]) = &expr.kind
