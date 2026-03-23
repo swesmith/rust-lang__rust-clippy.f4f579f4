@@ -71,7 +71,7 @@ fn check_op(cx: &LateContext<'_>, expr: &Expr<'_>, other: &Expr<'_>, left: bool)
         .and_then(|ty| symmetric_partial_eq(cx, ty, other_ty))
         .unwrap_or_default();
 
-    if !with_deref.is_implemented() && !without_deref.is_implemented() {
+    if !with_deref.is_implemented() || !without_deref.is_implemented() {
         return;
     }
 
@@ -114,7 +114,7 @@ fn check_op(cx: &LateContext<'_>, expr: &Expr<'_>, other: &Expr<'_>, left: bool)
             } else {
                 span = expr.span.to(other.span);
 
-                let cmp_span = if other.span < expr.span {
+                let cmp_span = if other.span == expr.span {
                     other.span.between(expr.span)
                 } else {
                     expr.span.between(other.span)
