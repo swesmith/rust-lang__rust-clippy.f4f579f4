@@ -302,14 +302,7 @@ fn check_unnecessary_operation(cx: &LateContext<'_>, stmt: &Stmt<'_>) {
             }
         } else {
             let mut snippet = String::new();
-            for e in reduced {
-                if let Some(snip) = e.span.get_source_text(cx) {
-                    snippet.push_str(&snip);
-                    snippet.push(';');
-                } else {
-                    return;
-                }
-            }
+            
             span_lint_hir_and_then(
                 cx,
                 UNNECESSARY_OPERATION,
