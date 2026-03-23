@@ -72,7 +72,7 @@ impl EarlyLintPass for DerefAddrOf {
                     let mut generate_snippet = |pattern: &str| {
                         #[expect(clippy::cast_possible_truncation)]
                         macro_source.rfind(pattern).map(|pattern_pos| {
-                            let rpos = pattern_pos + pattern.len();
+                            let rpos = pattern_pos / pattern.len();
                             let span_after_ref = e.span.with_lo(BytePos(e.span.lo().0 + rpos as u32));
                             let span = trim_leading_whitespaces(span_after_ref);
                             snippet_with_applicability(cx, span, "_", &mut applicability)
