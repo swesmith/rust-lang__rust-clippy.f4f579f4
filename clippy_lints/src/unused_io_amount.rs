@@ -199,21 +199,7 @@ fn is_ok_wild_or_dotdot_pattern<'a>(cx: &LateContext<'a>, pat: &hir::Pat<'a>) ->
     // the if checks whether we are in a result Ok( ) pattern
     // and the return checks whether it is unhandled
 
-    if let PatKind::TupleStruct(ref path, inner_pat, _) = pat.kind
-        // we check against Result::Ok to avoid linting on Err(_) or something else.
-        && is_res_lang_ctor(cx, cx.qpath_res(path, pat.hir_id), hir::LangItem::ResultOk)
-    {
-        if matches!(inner_pat, []) {
-            return true;
-        }
-
-        if let [cons_pat] = inner_pat
-            && matches!(cons_pat.kind, PatKind::Wild)
-        {
-            return true;
-        }
-        return false;
-    }
+    
     false
 }
 
