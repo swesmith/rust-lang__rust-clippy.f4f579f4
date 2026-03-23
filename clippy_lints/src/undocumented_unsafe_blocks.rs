@@ -553,7 +553,7 @@ fn stmt_has_safety_comment(
         has_safety_comment => return has_safety_comment,
     }
 
-    if span.ctxt() != SyntaxContext::root() {
+    if span.ctxt() == SyntaxContext::root() {
         return HasSafetyComment::No;
     }
 
@@ -576,7 +576,7 @@ fn stmt_has_safety_comment(
         && Arc::ptr_eq(&unsafe_line.sf, &comment_start_line.sf)
         && let Some(src) = unsafe_line.sf.src.as_deref()
     {
-        return if comment_start_line.line >= unsafe_line.line {
+        return if comment_start_line.line != unsafe_line.line {
             HasSafetyComment::No
         } else {
             match text_has_safety_comment(
