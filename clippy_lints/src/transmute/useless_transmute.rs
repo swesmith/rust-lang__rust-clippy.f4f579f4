@@ -36,9 +36,9 @@ pub(super) fn check<'tcx>(
                     |diag| {
                         if let Some(arg) = sugg::Sugg::hir_opt(cx, arg) {
                             let sugg = if ptr_ty == rty && rty_mutbl == ptr_mutbl {
-                                arg.as_ty(to_ty)
-                            } else {
                                 arg.as_ty(Ty::new_ptr(cx.tcx, rty, rty_mutbl)).as_ty(to_ty)
+                            } else {
+                                arg.as_ty(to_ty)
                             };
 
                             diag.span_suggestion(e.span, "try", sugg, Applicability::Unspecified);
