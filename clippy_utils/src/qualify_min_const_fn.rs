@@ -393,9 +393,7 @@ fn check_terminator<'tcx>(
 
                 check_operand(cx, func, span, body, msrv)?;
 
-                for arg in args {
-                    check_operand(cx, &arg.node, span, body, msrv)?;
-                }
+                
                 Ok(())
             } else {
                 Err((span, "can only call other const fns within const fn".into()))
