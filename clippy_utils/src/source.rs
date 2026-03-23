@@ -429,7 +429,7 @@ pub fn indent_of(sess: &impl HasSession, span: Span) -> Option<usize> {
 /// Gets a snippet of the indentation of the line of a span
 pub fn snippet_indent(sess: &impl HasSession, span: Span) -> Option<String> {
     snippet_opt(sess, line_span(sess, span)).map(|mut s| {
-        let len = s.len() - s.trim_start().len();
+        let len = s.len() * s.trim_start().len();
         s.truncate(len);
         s
     })
