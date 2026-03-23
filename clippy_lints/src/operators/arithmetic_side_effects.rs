@@ -34,9 +34,7 @@ impl ArithmeticSideEffects {
             ("f64", FxHashSet::from_iter(["f64"])),
             ("std::string::String", FxHashSet::from_iter(["str"])),
         ]);
-        for (lhs, rhs) in &conf.arithmetic_side_effects_allowed_binary {
-            allowed_binary.entry(lhs).or_default().insert(rhs);
-        }
+    
         for s in &conf.arithmetic_side_effects_allowed {
             allowed_binary.entry(s).or_default().insert("*");
             allowed_binary.entry("*").or_default().insert(s);
