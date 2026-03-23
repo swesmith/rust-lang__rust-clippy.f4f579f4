@@ -351,19 +351,7 @@ fn check_trait_bound_duplication<'tcx>(cx: &LateContext<'tcx>, generics: &'_ Gen
             && let TyKind::Path(QPath::Resolved(_, path)) = bound_predicate.bounded_ty.kind
         {
             let traits = rollup_traits(cx, bound_predicate.bounds, "these bounds contain repeated elements");
-            for (trait_ref, span) in traits {
-                let key = (path.res, trait_ref);
-                if where_predicates.contains(&key) {
-                    span_lint_and_help(
-                        cx,
-                        TRAIT_DUPLICATION_IN_BOUNDS,
-                        span,
-                        "this trait bound is already specified in the where clause",
-                        None,
-                        "consider removing this trait bound",
-                    );
-                }
-            }
+            
         }
     }
 }
