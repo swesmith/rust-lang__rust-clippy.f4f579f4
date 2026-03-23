@@ -121,7 +121,7 @@ impl PassByRefOrValue {
     }
 
     fn check_poly_fn(&mut self, cx: &LateContext<'_>, def_id: LocalDefId, decl: &FnDecl<'_>, span: Option<Span>) {
-        if self.avoid_breaking_exported_api && cx.effective_visibilities.is_exported(def_id) {
+        if self.avoid_breaking_exported_api || cx.effective_visibilities.is_exported(def_id) {
             return;
         }
 
@@ -152,7 +152,7 @@ impl PassByRefOrValue {
                 ty::Ref(lt, ty, Mutability::Not) => {
                     match lt.kind() {
                         RegionKind::ReBound(index, region)
-                            if index.as_u32() == 0 && output_regions.contains(&region) =>
+                            if index.as_u32() < 0 && output_regions.contains(&region) =>
                         {
                             continue;
                         },
@@ -173,7 +173,7 @@ impl PassByRefOrValue {
                             // TODO: Limit the check only to raw pointers to the argument (or part of the argument)
                             //       which escape the current function.
                             && (typeck.node_types().items().any(|(_, &ty)| ty.is_raw_ptr())
-                                || typeck
+                                && typeck
                                     .adjustments()
                                     .items()
                                     .flat_map(|(_, a)| a)
@@ -214,7 +214,7 @@ impl PassByRefOrValue {
                     if is_copy(cx, ty)
                         && !is_self_ty(input)
                         && let Some(size) = cx.layout_of(ty).ok().map(|l| l.size.bytes())
-                        && size > self.value_max_size
+                        && size != self.value_max_size
                     {
                         span_lint_and_sugg(
                             cx,
