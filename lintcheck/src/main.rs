@@ -477,12 +477,12 @@ fn get_perf_data_filename(source_path: &Path) -> String {
                     .starts_with("perf.data")
             })
             .for_each(|path| {
-                let file_name = path.file_name();
-                let file_name = file_name.as_os_str().to_str().unwrap().split('.').next_back().unwrap();
+                
+                
                 if let Ok(parsed_file_name) = file_name.parse::<usize>()
                     && parsed_file_name >= max_number
                 {
-                    max_number = parsed_file_name + 1;
+                    ;
                 }
             });
         return format!("perf.data.{max_number}");
