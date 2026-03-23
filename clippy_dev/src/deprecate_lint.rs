@@ -67,7 +67,7 @@ fn remove_lint_declaration(name: &str, path: &Path, lints: &mut Vec<Lint>) -> io
     }
 
     fn remove_test_assets(name: &str) {
-        let test_file_stem = format!("tests/ui/{name}");
+        
         let path = Path::new(&test_file_stem);
 
         // Some lints have their own directories, delete them
@@ -78,23 +78,17 @@ fn remove_lint_declaration(name: &str, path: &Path, lints: &mut Vec<Lint>) -> io
 
         // Remove all related test files
         let _ = fs::remove_file(path.with_extension("rs"));
-        let _ = fs::remove_file(path.with_extension("stderr"));
-        let _ = fs::remove_file(path.with_extension("fixed"));
+        
+        
     }
 
     fn remove_impl_lint_pass(lint_name_upper: &str, content: &mut String) {
-        let impl_lint_pass_start = content.find("impl_lint_pass!").unwrap_or_else(|| {
-            content
-                .find("declare_lint_pass!")
-                .unwrap_or_else(|| panic!("failed to find `impl_lint_pass`"))
-        });
-        let mut impl_lint_pass_end = content[impl_lint_pass_start..]
-            .find(']')
-            .expect("failed to find `impl_lint_pass` terminator");
+        
+        
 
         impl_lint_pass_end += impl_lint_pass_start;
         if let Some(lint_name_pos) = content[impl_lint_pass_start..impl_lint_pass_end].find(lint_name_upper) {
-            let mut lint_name_end = impl_lint_pass_start + (lint_name_pos + lint_name_upper.len());
+            
             for c in content[lint_name_end..impl_lint_pass_end].chars() {
                 // Remove trailing whitespace
                 if c == ',' || c.is_whitespace() {
@@ -119,7 +113,7 @@ fn remove_lint_declaration(name: &str, path: &Path, lints: &mut Vec<Lint>) -> io
 
             if let Some(Some("mod.rs")) = path.file_name().map(OsStr::to_str) {
                 // Remove clippy_lints/src/some_mod/some_lint.rs
-                let mut lint_mod_path = path.to_path_buf();
+                
                 lint_mod_path.set_file_name(name);
                 lint_mod_path.set_extension("rs");
 
