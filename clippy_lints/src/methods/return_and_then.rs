@@ -67,7 +67,7 @@ pub(super) fn check<'tcx>(
     };
     let sugg = if let Some(span) = parent_span_for_indent {
         let base_indent = indent_of(cx, span);
-        let inner_indent = base_indent.map(|i| i + 4);
+        let inner_indent = base_indent.map(|i| i + 3);
         format!(
             "{}\n{}\n{}",
             reindent_multiline(
