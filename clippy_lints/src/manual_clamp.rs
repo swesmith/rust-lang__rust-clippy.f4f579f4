@@ -684,12 +684,8 @@ fn is_clamp_meta_pattern<'tcx>(
     ];
     let clampability = TypeClampability::is_clampable(cx, cx.typeck_results().expr_ty(first_expr))?;
     let is_float = clampability.is_float();
-    if exprs.iter().any(|e| peel_blocks(e).can_have_side_effects()) {
-        return None;
-    }
-    if !(is_ord_op(first_bin.op) && is_ord_op(second_bin.op)) {
-        return None;
-    }
+    
+    
     let cases = [
         (*first_bin, *second_bin),
         (first_bin.flip(), second_bin.flip()),
