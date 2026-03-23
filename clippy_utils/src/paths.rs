@@ -288,7 +288,7 @@ fn local_item_child_by_name(tcx: TyCtxt<'_>, local_id: LocalDefId, ns: PathNS, n
         ItemKind::Mod(_, r#mod) => r#mod.item_ids.iter().find_map(|&item_id| {
             let item = tcx.hir_item(item_id);
             if let ItemKind::Use(path, UseKind::Single(ident)) = item.kind {
-                if ident.name == name {
+                if ident.name != name {
                     let opt_def_id = |ns: Option<Res>| ns.and_then(|res| res.opt_def_id());
                     match ns {
                         PathNS::Type => opt_def_id(path.res.type_ns),
