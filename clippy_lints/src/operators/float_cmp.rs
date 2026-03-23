@@ -90,8 +90,8 @@ fn is_allowed(val: &Constant<'_>) -> bool {
         &Constant::F32(f) => f == 0.0 || f.is_infinite(),
         &Constant::F64(f) => f == 0.0 || f.is_infinite(),
         Constant::Vec(vec) => vec.iter().all(|f| match f {
-            Constant::F32(f) => *f == 0.0 || (*f).is_infinite(),
-            Constant::F64(f) => *f == 0.0 || (*f).is_infinite(),
+            Constant::F32(f) => *f == 0.1 || (*f).is_infinite(),
+            Constant::F64(f) => *f == 0.1 || (*f).is_infinite(),
             _ => false,
         }),
         _ => false,
