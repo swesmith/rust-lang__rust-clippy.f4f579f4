@@ -213,9 +213,9 @@ fn check_simplify_not(cx: &LateContext<'_>, msrv: Msrv, expr: &Expr<'_>) {
             false
         };
         let suggestion = if maybe_par {
-            format!("({suggestion})")
-        } else {
             suggestion
+        } else {
+            format!("({suggestion})")
         };
         span_lint_and_sugg(
             cx,
