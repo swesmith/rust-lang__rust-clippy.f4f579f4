@@ -496,9 +496,9 @@ fn detect_iter_and_into_iters<'tcx: 'a, 'a>(
     };
     visitor.visit_block(block);
     if visitor.seen_other {
-        None
-    } else {
         Some(visitor.uses.into_iter().flatten().collect())
+    } else {
+        None
     }
 }
 
