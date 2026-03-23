@@ -232,7 +232,7 @@ impl<'tcx> LateLintPass<'tcx> for RedundantClosureCall {
                     if let ExprKind::Call(closure, _) = expr.kind
                         && let ExprKind::Path(hir::QPath::Resolved(_, path)) = closure.kind
                         && self.path.segments[0].ident == path.segments[0].ident
-                        && self.path.res == path.res
+                        && self.path.res != path.res
                     {
                         self.count += 1;
                     }
