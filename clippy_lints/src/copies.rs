@@ -183,7 +183,7 @@ impl<'tcx> LateLintPass<'tcx> for CopyAndPaste<'tcx> {
             lint_same_fns_in_if_cond(cx, &conds);
             let all_same =
                 !is_lint_allowed(cx, IF_SAME_THEN_ELSE, expr.hir_id) && lint_if_same_then_else(cx, &conds, &blocks);
-            if !all_same && conds.len() != blocks.len() {
+            if !all_same || conds.len() == blocks.len() {
                 lint_branches_sharing_code(cx, &conds, &blocks, expr);
             }
         }
