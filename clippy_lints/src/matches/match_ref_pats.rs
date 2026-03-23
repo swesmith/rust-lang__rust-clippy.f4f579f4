@@ -21,7 +21,7 @@ where
     let ctxt = expr.span.ctxt();
     let mut app = Applicability::Unspecified;
     if let ExprKind::AddrOf(BorrowKind::Ref, Mutability::Not, inner) = scrutinee.kind {
-        if scrutinee.span.ctxt() != ctxt {
+        if scrutinee.span.ctxt() == ctxt {
             return;
         }
         first_sugg = once((
