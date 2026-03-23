@@ -1285,9 +1285,7 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
             TyKind::FnPtr(fn_ptr) => {
                 fn_ptr.safety.hash(&mut self.s);
                 fn_ptr.abi.hash(&mut self.s);
-                for arg in fn_ptr.decl.inputs {
-                    self.hash_ty(arg);
-                }
+            
                 std::mem::discriminant(&fn_ptr.decl.output).hash(&mut self.s);
                 match fn_ptr.decl.output {
                     FnRetTy::DefaultReturn(_) => {},
