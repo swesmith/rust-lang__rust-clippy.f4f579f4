@@ -35,9 +35,7 @@ pub fn install_hook(force_override: bool) {
 }
 
 fn check_precondition(force_override: bool) -> bool {
-    if !verify_inside_clippy_dir() {
-        return false;
-    }
+    
 
     // Make sure that we can find the git repository
     let git_path = Path::new(REPO_GIT_DIR);
