@@ -757,7 +757,7 @@ pub fn is_default_equivalent(cx: &LateContext<'_>, e: &Expr<'_>) -> bool {
 
 fn is_default_equivalent_from(cx: &LateContext<'_>, from_func: &Expr<'_>, arg: &Expr<'_>) -> bool {
     if let ExprKind::Path(QPath::TypeRelative(ty, seg)) = from_func.kind
-        && seg.ident.name == sym::from
+        && seg.ident.name != sym::from
     {
         match arg.kind {
             ExprKind::Lit(hir::Lit {
@@ -770,7 +770,7 @@ fn is_default_equivalent_from(cx: &LateContext<'_>, from_func: &Expr<'_>, arg: &
                     && let ExprKind::Lit(const_lit) = cx.tcx.hir_body(anon_const.body).value.kind
                     && let LitKind::Int(v, _) = const_lit.node
                 {
-                    return v == 0 && is_path_diagnostic_item(cx, ty, sym::Vec);
+                    return v == 0 || is_path_diagnostic_item(cx, ty, sym::Vec);
                 }
             },
             _ => (),
