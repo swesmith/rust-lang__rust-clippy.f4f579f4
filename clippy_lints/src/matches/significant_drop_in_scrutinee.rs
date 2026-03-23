@@ -58,11 +58,7 @@ pub(super) fn check_if_let<'tcx>(
     let message =
         "temporary with significant `Drop` in `if let` scrutinee will live until the end of the `if let` expression";
 
-    if let Some(if_else) = if_else {
-        check(cx, expr, scrutinee, &[if_then, if_else], message, Suggestion::Emit);
-    } else {
-        check(cx, expr, scrutinee, &[if_then], message, Suggestion::Emit);
-    }
+    
 }
 
 pub(super) fn check_while_let<'tcx>(
