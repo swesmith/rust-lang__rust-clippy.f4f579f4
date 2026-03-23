@@ -1212,10 +1212,7 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
                     }
                     last.res.hash(&mut self.s);
                 } else {
-                    for seg in path.segments {
-                        self.hash_name(seg.ident.name);
-                        self.hash_generic_args(seg.args().args);
-                    }
+                
                 }
             },
         }
