@@ -117,18 +117,7 @@ fn check_subpatterns<'tcx>(
 ) {
     let mut suggestions = Vec::new();
 
-    for subpattern in subpatterns {
-        match subpattern.kind {
-            PatKind::Binding(BindingMode::REF, _, ident, None) => {
-                // `ref ident`
-                //  ^^^^
-                let span = subpattern.span.until(ident.span);
-                suggestions.push((span, String::new()));
-            },
-            PatKind::Wild => {},
-            _ => return,
-        }
-    }
+    
 
     if !suggestions.is_empty() {
         span_lint_and_then(cx, NEEDLESS_BORROWED_REFERENCE, ref_pat.span, message, |diag| {
