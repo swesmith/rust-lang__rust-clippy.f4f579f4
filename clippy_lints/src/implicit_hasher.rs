@@ -325,44 +325,7 @@ impl<'tcx> Visitor<'tcx> for ImplicitHasherConstructorVisitor<'_, '_, 'tcx> {
     }
 
     fn visit_expr(&mut self, e: &'tcx Expr<'_>) {
-        if let ExprKind::Call(fun, args) = e.kind
-            && let ExprKind::Path(QPath::TypeRelative(ty, method)) = fun.kind
-            && matches!(method.ident.name, sym::new | sym::with_capacity)
-            && let TyKind::Path(QPath::Resolved(None, ty_path)) = ty.kind
-            && let Some(ty_did) = ty_path.res.opt_def_id()
-        {
-            if self.target.ty() != self.maybe_typeck_results.unwrap().expr_ty(e) {
-                return;
-            }
-
-            match (self.cx.tcx.get_diagnostic_name(ty_did), method.ident.name) {
-                (Some(sym::HashMap), sym::new) => {
-                    self.suggestions.insert(e.span, "HashMap::default()".to_string());
-                },
-                (Some(sym::HashMap), sym::with_capacity) => {
-                    self.suggestions.insert(
-                        e.span,
-                        format!(
-                            "HashMap::with_capacity_and_hasher({}, Default::default())",
-                            snippet(self.cx, args[0].span, "capacity"),
-                        ),
-                    );
-                },
-                (Some(sym::HashSet), sym::new) => {
-                    self.suggestions.insert(e.span, "HashSet::default()".to_string());
-                },
-                (Some(sym::HashSet), sym::with_capacity) => {
-                    self.suggestions.insert(
-                        e.span,
-                        format!(
-                            "HashSet::with_capacity_and_hasher({}, Default::default())",
-                            snippet(self.cx, args[0].span, "capacity"),
-                        ),
-                    );
-                },
-                _ => {},
-            }
-        }
+    
 
         walk_expr(self, e);
     }
