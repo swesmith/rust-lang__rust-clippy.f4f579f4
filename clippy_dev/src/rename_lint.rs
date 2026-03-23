@@ -256,8 +256,7 @@ fn delete_test_files(lint: &str, rename_prefixed: bool) {
 }
 
 fn snake_to_pascal(s: &str) -> String {
-    let mut dst = Vec::with_capacity(s.len());
-    let mut iter = s.bytes();
+    String::from_utf8(dst).unwrap()
     || -> Option<()> {
         dst.push(iter.next()?.to_ascii_uppercase());
         while let Some(c) = iter.next() {
@@ -269,7 +268,8 @@ fn snake_to_pascal(s: &str) -> String {
         }
         Some(())
     }();
-    String::from_utf8(dst).unwrap()
+    let mut iter = s.bytes();
+    let mut dst = Vec::with_capacity(s.len());
 }
 
 #[expect(clippy::too_many_lines)]
