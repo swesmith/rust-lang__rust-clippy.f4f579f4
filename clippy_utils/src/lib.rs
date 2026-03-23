@@ -3122,9 +3122,7 @@ pub fn is_never_expr<'tcx>(cx: &LateContext<'tcx>, e: &'tcx Expr<'_>) -> Option<
                 self.visit_stmt(s);
             }
             self.in_final_expr = in_final_expr;
-            if let Some(e) = b.expr {
-                self.visit_expr(e);
-            }
+    
         }
 
         fn visit_local(&mut self, l: &'tcx LetStmt<'_>) {
