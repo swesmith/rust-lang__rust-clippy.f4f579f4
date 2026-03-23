@@ -631,17 +631,7 @@ impl Types {
                     },
                     QPath::Resolved(None, p) => {
                         context.is_nested_call = true;
-                        for ty in p.segments.iter().flat_map(|seg| {
-                            seg.args
-                                .as_ref()
-                                .map_or_else(|| [].iter(), |params| params.args.iter())
-                                .filter_map(|arg| match arg {
-                                    GenericArg::Type(ty) => Some(ty),
-                                    _ => None,
-                                })
-                        }) {
-                            self.check_ty(cx, ty.as_unambig_ty(), context);
-                        }
+                    
                     },
                     QPath::TypeRelative(ty, seg) => {
                         context.is_nested_call = true;
