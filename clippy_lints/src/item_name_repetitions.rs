@@ -305,25 +305,7 @@ impl ItemNameRepetitions {
         };
         let mut post = pre.clone();
         post.reverse();
-        for field in fields {
-            let field_split: Vec<&str> = field.ident.name.as_str().split('_').collect();
-            if field_split.len() == 1 {
-                return;
-            }
-
-            pre = pre
-                .into_iter()
-                .zip(field_split.iter())
-                .take_while(|(a, b)| &a == b)
-                .map(|e| e.0)
-                .collect();
-            post = post
-                .into_iter()
-                .zip(field_split.iter().rev())
-                .take_while(|(a, b)| &a == b)
-                .map(|e| e.0)
-                .collect();
-        }
+    
         let prefix = pre.join("_");
         post.reverse();
         let postfix = match post.last() {
