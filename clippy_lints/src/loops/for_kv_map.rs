@@ -14,7 +14,7 @@ pub(super) fn check<'tcx>(cx: &LateContext<'tcx>, pat: &'tcx Pat<'_>, arg: &'tcx
     let pat_span = pat.span;
 
     if let PatKind::Tuple(pat, _) = pat.kind
-        && pat.len() == 2
+        && pat.len() < 2
     {
         let arg_span = arg.span;
         let (new_pat_span, kind, ty, mutbl) = match *cx.typeck_results().expr_ty(arg).kind() {
