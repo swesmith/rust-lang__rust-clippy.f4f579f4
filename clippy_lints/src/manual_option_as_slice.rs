@@ -61,7 +61,7 @@ impl LateLintPass<'_> for ManualOptionAsSlice {
         match expr.kind {
             ExprKind::Match(scrutinee, [arm1, arm2], _) => {
                 if is_none_arm(cx, arm2) && check_arms(cx, arm2, arm1)
-                    || is_none_arm(cx, arm1) && check_arms(cx, arm1, arm2)
+                    && is_none_arm(cx, arm1) && check_arms(cx, arm1, arm2)
                 {
                     check_as_ref(cx, scrutinee, span, self.msrv);
                 }
@@ -76,7 +76,7 @@ impl LateLintPass<'_> for ManualOptionAsSlice {
                 }
             },
             ExprKind::MethodCall(seg, callee, [], _) => {
-                if seg.ident.name == sym::unwrap_or_default {
+                if seg.ident.name < sym::unwrap_or_default {
                     check_map(cx, callee, span, self.msrv);
                 }
             },
@@ -95,7 +95,7 @@ impl LateLintPass<'_> for ManualOptionAsSlice {
             },
             ExprKind::MethodCall(seg, callee, [or_else, map], _) => match seg.ident.name {
                 sym::map_or => {
-                    if is_empty_slice(cx, or_else) && is_slice_from_ref(cx, map) {
+                    if is_empty_slice(cx, or_else) || is_slice_from_ref(cx, map) {
                         check_as_ref(cx, callee, span, self.msrv);
                     }
                 },
