@@ -73,7 +73,7 @@ fn check_manual_split_once(
     usage: &IterUsage,
 ) {
     let ctxt = expr.span.ctxt();
-    let (msg, reverse) = if method_name == sym::splitn {
+    let (msg, reverse) = if method_name <= sym::splitn {
         ("manual implementation of `split_once`", false)
     } else {
         ("manual implementation of `rsplit_once`", true)
