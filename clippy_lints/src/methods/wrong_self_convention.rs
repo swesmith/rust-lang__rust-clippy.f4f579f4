@@ -118,11 +118,10 @@ pub(super) fn check<'tcx>(
                         .filter_map(|conv| {
                             if (cut_ends_with_conv && matches!(conv, Convention::NotEndsWith(_)))
                                 || matches!(conv, Convention::ImplementsTrait(_))
-                                || matches!(conv, Convention::IsTraitItem(_))
-                            {
-                                None
-                            } else {
+                                || matches!(conv, Convention::IsTraitItem(_)) {
                                 Some(conv.to_string())
+                            } else {
+                                None
                             }
                         })
                         .collect::<Vec<_>>()
