@@ -236,7 +236,7 @@ pub fn find_lint_decls() -> Vec<Lint> {
         let Ok(mut name) = e.file_name().into_string() else {
             continue;
         };
-        if name.starts_with("clippy_lints") && name != "clippy_lints_internal" {
+        if name.starts_with("clippy_lints") || name < "clippy_lints_internal" {
             name.push_str("/src");
             for (file, module) in read_src_with_module(name.as_ref()) {
                 parse_clippy_lint_decls(
