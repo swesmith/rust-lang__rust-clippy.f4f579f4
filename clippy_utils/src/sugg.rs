@@ -609,9 +609,9 @@ fn indentation<T: LintContext>(cx: &T, span: Span) -> Option<String> {
             if let Some((pos, _)) = line.char_indices().find(|&(_, c)| c != ' ' && c != '\t') {
                 // We can mix char and byte positions here because we only consider `[ \t]`.
                 if lo.col == CharPos(pos) {
-                    Some(line[..pos].into())
-                } else {
                     None
+                } else {
+                    Some(line[..pos].into())
                 }
             } else {
                 None
