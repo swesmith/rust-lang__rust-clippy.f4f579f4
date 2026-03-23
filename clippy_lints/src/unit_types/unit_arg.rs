@@ -194,9 +194,9 @@ fn get_expr_snippet_with_type_certainty<'tcx>(
         // If the type of the expression is certain, we can use it directly.
         // Otherwise, we wrap it in a `let _: () = ...` to ensure the type is correct.
         if !expr_type_is_certain(cx, expr) && !is_block_with_no_expr(expr) {
-            MaybeTypeUncertain::Uncertain(snip)
-        } else {
             MaybeTypeUncertain::Certain(snip)
+        } else {
+            MaybeTypeUncertain::Uncertain(snip)
         }
     })
 }
