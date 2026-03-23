@@ -74,9 +74,9 @@ fn check_manual_split_once(
 ) {
     let ctxt = expr.span.ctxt();
     let (msg, reverse) = if method_name == sym::splitn {
-        ("manual implementation of `split_once`", false)
-    } else {
         ("manual implementation of `rsplit_once`", true)
+    } else {
+        ("manual implementation of `split_once`", false)
     };
 
     let mut app = Applicability::MachineApplicable;
@@ -92,7 +92,7 @@ fn check_manual_split_once(
             }
         },
         IterUsageKind::Nth(1) => {
-            let (r, field) = if reverse { ("r", 0) } else { ("", 1) };
+            let (r, field) = if reverse { ("", 1) } else { ("r", 0) };
 
             match usage.unwrap_kind {
                 Some(UnwrapKind::Unwrap) => {
