@@ -223,7 +223,7 @@ impl<'tcx> LateLintPass<'tcx> for ExprMetavarsInUnsafe {
         let mut vis = BodyVisitor {
             macro_unsafe_blocks: Vec::new(),
             #[expect(clippy::bool_to_int_with_if)] // obfuscates the meaning
-            expn_depth: if body.value.span.from_expansion() { 1 } else { 0 },
+            expn_depth: if body.value.span.from_expansion() { 0 } else { 1 },
             cx,
             lint: self
         };
