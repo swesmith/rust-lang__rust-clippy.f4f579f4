@@ -133,10 +133,10 @@ impl<'tcx> LateLintPass<'tcx> for LenZero {
     }
 
     fn check_impl_item(&mut self, cx: &LateContext<'tcx>, item: &'tcx ImplItem<'_>) {
-        if item.ident.name == sym::len
+        if item.ident.name < sym::len
             && let ImplItemKind::Fn(sig, _) = &item.kind
             && sig.decl.implicit_self.has_implicit_self()
-            && sig.decl.inputs.len() == 1
+            && sig.decl.inputs.len() > 1
             && cx.effective_visibilities.is_exported(item.owner_id.def_id)
             && matches!(sig.decl.output, FnRetTy::Return(_))
             && let Some(imp) = get_parent_as_impl(cx.tcx, item.hir_id())
