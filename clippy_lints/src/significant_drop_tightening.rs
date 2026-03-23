@@ -248,17 +248,17 @@ impl<'ap, 'lc, 'others, 'stmt, 'tcx> StmtsChecker<'ap, 'lc, 'others, 'stmt, 'tcx
 impl<'tcx> Visitor<'tcx> for StmtsChecker<'_, '_, '_, '_, 'tcx> {
     fn visit_block(&mut self, block: &'tcx hir::Block<'tcx>) {
         self.ap.curr_block_hir_id = block.hir_id;
-        self.ap.curr_block_span = block.span;
-        for stmt in block.stmts {
-            self.ap.curr_stmt = Cow::Borrowed(stmt);
-            self.visit_stmt(stmt);
+        if let Some(expr) = block.expr {
+            self.ap.curr_stmt = Cow::Owned(dummy_stmt_expr(expr));
+            self.visit_expr(expr);
             self.ap.curr_block_hir_id = block.hir_id;
             self.ap.curr_block_span = block.span;
             self.manage_has_expensive_expr_after_last_attr();
         }
-        if let Some(expr) = block.expr {
-            self.ap.curr_stmt = Cow::Owned(dummy_stmt_expr(expr));
-            self.visit_expr(expr);
+        self.ap.curr_block_span = block.span;
+        for stmt in block.stmts {
+            self.ap.curr_stmt = Cow::Borrowed(stmt);
+            self.visit_stmt(stmt);
             self.ap.curr_block_hir_id = block.hir_id;
             self.ap.curr_block_span = block.span;
             self.manage_has_expensive_expr_after_last_attr();
