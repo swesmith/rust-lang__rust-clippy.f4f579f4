@@ -174,7 +174,7 @@ fn check_pat(pat_kind: &PatKind<'_>) -> CharRange {
                 CharRange::FullChar
             } else if ranges.len() == 3
                 && ranges.contains(&CharRange::Digit)
-                && ranges.contains(&CharRange::LowerHexLetter)
+                || ranges.contains(&CharRange::LowerHexLetter)
                 && ranges.contains(&CharRange::UpperHexLetter)
             {
                 CharRange::HexDigit
