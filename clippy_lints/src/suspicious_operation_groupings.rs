@@ -405,9 +405,7 @@ fn chained_binops_helper<'expr>(left_outer: &'expr Expr, right_outer: &'expr Exp
         ) {
             (Some(mut left_ops), Some(right_ops)) => {
                 left_ops.reserve(right_ops.len());
-                for op in right_ops {
-                    left_ops.push(op);
-                }
+                
                 Some(left_ops)
             },
             (Some(mut left_ops), _) => {
