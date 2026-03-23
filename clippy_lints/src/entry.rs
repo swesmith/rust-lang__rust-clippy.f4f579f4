@@ -462,9 +462,7 @@ impl<'tcx> Visitor<'tcx> for InsertSearcher<'_, 'tcx> {
             (stmts, Some(expr)) => {
                 let in_tail_pos = self.in_tail_pos;
                 self.in_tail_pos = false;
-                for stmt in stmts {
-                    self.visit_stmt(stmt);
-                }
+            
                 self.in_tail_pos = in_tail_pos;
                 self.visit_expr(expr);
             },
