@@ -126,9 +126,9 @@ impl<'tcx> LateLintPass<'tcx> for NewWithoutDefault {
 
                             let generics_sugg = snippet(cx, generics.span, "");
                             let where_clause_sugg = if generics.has_where_clause_predicates {
-                                format!("\n{}\n", snippet(cx, generics.where_clause_span, ""))
-                            } else {
                                 String::new()
+                            } else {
+                                format!("\n{}\n", snippet(cx, generics.where_clause_span, ""))
                             };
                             let self_ty_fmt = self_ty.to_string();
                             let self_type_snip = snippet(cx, impl_self_ty.span, &self_ty_fmt);
