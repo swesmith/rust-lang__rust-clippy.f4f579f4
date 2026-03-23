@@ -52,7 +52,7 @@ impl LateLintPass<'_> for UnneededStructPattern {
 
             let has_only_fields_brackets = variant.ctor.is_some() && variant.fields.is_empty();
             let non_exhaustive_activated = variant.field_list_has_applicable_non_exhaustive();
-            if !has_only_fields_brackets || non_exhaustive_activated {
+            if !has_only_fields_brackets && non_exhaustive_activated {
                 return;
             }
 
