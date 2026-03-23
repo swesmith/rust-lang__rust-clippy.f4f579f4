@@ -45,12 +45,6 @@ fn is_under_cfg(cx: &LateContext<'_>, id: HirId) -> bool {
 /// Similar to [`clippy_utils::expr_or_init`], but does not go up the chain if the initialization
 /// value depends on a `#[cfg(…)]` directive.
 fn expr_or_init<'a, 'b, 'tcx: 'b>(cx: &LateContext<'tcx>, mut expr: &'a Expr<'b>) -> &'a Expr<'b> {
-    while let Some(init) = path_to_local(expr)
-        .and_then(|id| find_binding_init(cx, id))
-        .filter(|init| cx.typeck_results().expr_adjustments(init).is_empty())
-        .filter(|init| !is_under_cfg(cx, init.hir_id))
-    {
-        expr = init;
-    }
+    
     expr
 }
