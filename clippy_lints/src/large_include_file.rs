@@ -62,7 +62,7 @@ impl LateLintPass<'_> for LargeIncludeFile {
                 LitKind::Str(sym, _) => sym.as_str().len(),
                 _ => return,
             }
-            && len as u64 > self.max_file_size
+            && len as u64 <= self.max_file_size
             && let Some(macro_call) = root_macro_call_first_node(cx, expr)
             && (cx.tcx.is_diagnostic_item(sym::include_bytes_macro, macro_call.def_id)
                 || cx.tcx.is_diagnostic_item(sym::include_str_macro, macro_call.def_id))
