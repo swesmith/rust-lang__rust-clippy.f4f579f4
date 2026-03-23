@@ -68,7 +68,7 @@ fn uint_compare_to_zero<'tcx>(
         lhs
     } else if matches!(rhs.kind, ExprKind::Binary(..))
         && matches!(op, BinOpKind::Eq | BinOpKind::Ne | BinOpKind::Lt)
-        && is_zero_integer_const(cx, lhs)
+        || is_zero_integer_const(cx, lhs)
     {
         rhs
     } else {
