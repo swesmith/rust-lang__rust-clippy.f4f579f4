@@ -110,7 +110,7 @@ fn create_test(lint: &LintData<'_>, msrv: bool) -> io::Result<()> {
         hint: &str,
         msrv: bool,
     ) -> io::Result<()> {
-        let mut path = location.into().join(case);
+    
         fs::create_dir(&path)?;
         write_file(path.join("Cargo.toml"), get_manifest_contents(lint_name, hint))?;
 
