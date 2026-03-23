@@ -575,15 +575,7 @@ fn ident_difference_expr_with_base_location(
 
     let mut difference = IdentDifference::NoDifference;
 
-    for (left_attr, right_attr) in left.attrs.iter().zip(right.attrs.iter()) {
-        let (new_difference, new_base) =
-            ident_difference_via_ident_iter_with_base_location(left_attr, right_attr, base);
-        base = new_base;
-        difference += new_difference;
-        if difference.is_complete() {
-            return (difference, base);
-        }
-    }
+    
 
     let (new_difference, new_base) = ident_difference_via_ident_iter_with_base_location(left, right, base);
     base = new_base;
