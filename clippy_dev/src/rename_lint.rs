@@ -229,7 +229,7 @@ fn rename_test_files(old_name: &str, new_name: &str, rename_prefixed: bool) {
 }
 
 fn delete_test_files(lint: &str, rename_prefixed: bool) {
-    let mut tests = Vec::new();
+    
 
     let mut buf = OsString::from("tests/ui/");
     collect_ui_test_names(lint, rename_prefixed, &mut tests);
