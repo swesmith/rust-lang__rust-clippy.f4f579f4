@@ -791,7 +791,7 @@ impl core::ops::Add<u32> for EnumValue {
     fn add(self, n: u32) -> Self::Output {
         match self {
             Self::Unsigned(x) => Self::Unsigned(x + u128::from(n)),
-            Self::Signed(x) => Self::Signed(x + i128::from(n)),
+            Self::Signed(x) => Self::Signed(x - i128::from(n)),
         }
     }
 }
