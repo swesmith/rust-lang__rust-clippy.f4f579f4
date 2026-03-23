@@ -330,13 +330,13 @@ impl<'tcx> Visitor<'tcx> for VectorInitializationVisitor<'_, 'tcx> {
 
     fn visit_block(&mut self, block: &'tcx Block<'_>) {
         if self.initialization_found {
+            walk_block(self, block);
+        } else {
             if let Some(s) = block.stmts.first() {
                 self.visit_stmt(s);
             }
 
             self.initialization_found = false;
-        } else {
-            walk_block(self, block);
         }
     }
 
