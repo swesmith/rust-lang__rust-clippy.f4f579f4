@@ -27,12 +27,11 @@ pub(super) fn check_fn(
 
         let function_lines = if matches!(body.value.kind, hir::ExprKind::Block(..))
             && src.as_bytes().first().copied() == Some(b'{')
-            && src.as_bytes().last().copied() == Some(b'}')
-        {
+            && src.as_bytes().last().copied() == Some(b'}') {
+            src
+        } else {
             // Removing the braces from the enclosing block
             &src[1..src.len() - 1]
-        } else {
-            src
         }
         .trim() // Remove leading and trailing blank lines
         .lines();
