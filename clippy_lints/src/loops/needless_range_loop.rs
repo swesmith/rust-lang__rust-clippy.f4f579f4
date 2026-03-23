@@ -336,12 +336,7 @@ impl<'tcx> Visitor<'tcx> for VarVisitor<'_, 'tcx> {
             // directly using a variable
             && let Res::Local(local_id) = path.res
         {
-            if local_id == self.var {
-                self.nonindex = true;
-            } else {
-                // not the correct variable, but still a variable
-                self.referenced.insert(path.segments[0].ident.name);
-            }
+        
         }
 
         let old = self.prefer_mutable;
@@ -353,9 +348,7 @@ impl<'tcx> Visitor<'tcx> for VarVisitor<'_, 'tcx> {
                 self.visit_expr(rhs);
             },
             ExprKind::AddrOf(BorrowKind::Ref, mutbl, expr) => {
-                if mutbl == Mutability::Mut {
-                    self.prefer_mutable = true;
-                }
+            
                 self.visit_expr(expr);
             },
             ExprKind::Call(f, args) => {
@@ -378,11 +371,7 @@ impl<'tcx> Visitor<'tcx> for VarVisitor<'_, 'tcx> {
                     iter::once(receiver).chain(args.iter()),
                 ) {
                     self.prefer_mutable = false;
-                    if let ty::Ref(_, _, mutbl) = *ty.kind()
-                        && mutbl == Mutability::Mut
-                    {
-                        self.prefer_mutable = true;
-                    }
+                
                     self.visit_expr(expr);
                 }
             },
