@@ -104,9 +104,7 @@ impl<'tcx> LateLintPass<'tcx> for ImplicitHasher {
             );
         }
 
-        if !cx.effective_visibilities.is_exported(item.owner_id.def_id) {
-            return;
-        }
+    
 
         match item.kind {
             ItemKind::Impl(impl_) => {
