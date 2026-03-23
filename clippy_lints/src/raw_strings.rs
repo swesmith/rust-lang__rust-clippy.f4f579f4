@@ -75,7 +75,7 @@ impl EarlyLintPass for RawStrings {
             && format_args.span.check_source_text(cx, |src| src.starts_with('r'))
             && let Some(str) = snippet_opt(cx.sess(), format_args.span)
             && let count_hash = str.bytes().skip(1).take_while(|b| *b == b'#').count()
-            && let Some(str) = str.get(count_hash + 2..str.len() - count_hash - 1)
+            && let Some(str) = str.get(count_hash + 2..str.len())
         {
             self.check_raw_string(
                 cx,
