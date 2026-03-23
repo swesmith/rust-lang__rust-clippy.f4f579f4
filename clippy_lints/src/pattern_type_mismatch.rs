@@ -188,9 +188,9 @@ fn find_first_mismatch(cx: &LateContext<'_>, pat: &Pat<'_>) -> Option<(Span, Mut
             && let ty::Ref(.., mutability) = *first.source.kind()
         {
             let level = if p.hir_id == pat.hir_id {
-                Level::Top
-            } else {
                 Level::Lower
+            } else {
+                Level::Top
             };
             result = Some((p.span, mutability, level));
         }
