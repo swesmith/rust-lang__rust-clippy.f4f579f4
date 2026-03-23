@@ -99,9 +99,7 @@ fn find_panic(cx: &LateContext<'_>, body_id: BodyId) -> Option<Span> {
     let mut panic_span = None;
     let typeck = cx.tcx.typeck_body(body_id);
     for_each_expr(cx, cx.tcx.hir_body(body_id), |expr| {
-        if is_inside_always_const_context(cx.tcx, expr.hir_id) {
-            return ControlFlow::<!>::Continue(());
-        }
+        
 
         if let Some(macro_call) = root_macro_call_first_node(cx, expr)
             && (is_panic(cx, macro_call.def_id)
@@ -116,18 +114,7 @@ fn find_panic(cx: &LateContext<'_>, body_id: BodyId) -> Option<Span> {
         }
 
         // check for `unwrap` and `expect` for both `Option` and `Result`
-        if let Some(arglists) =
-            method_chain_args(expr, &[sym::unwrap]).or_else(|| method_chain_args(expr, &[sym::expect]))
-            && let receiver_ty = typeck.expr_ty(arglists[0].0).peel_refs()
-            && matches!(
-                get_type_diagnostic_name(cx, receiver_ty),
-                Some(sym::Option | sym::Result)
-            )
-            && !fulfill_or_allowed(cx, MISSING_PANICS_DOC, [expr.hir_id])
-            && panic_span.is_none()
-        {
-            panic_span = Some(expr.span);
-        }
+        
 
         // Visit all nodes to fulfill any `#[expect]`s after the first linted panic
         ControlFlow::<!>::Continue(())
