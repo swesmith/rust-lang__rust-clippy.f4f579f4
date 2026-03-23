@@ -214,9 +214,9 @@ impl<'tcx> LateLintPass<'tcx> for LenZero {
                 lhs_expr,
                 peel_ref_operators(cx, rhs_expr),
                 if method.ident.name == sym::ne {
-                    "!"
-                } else {
                     Default::default()
+                } else {
+                    "!"
                 },
             );
         }
