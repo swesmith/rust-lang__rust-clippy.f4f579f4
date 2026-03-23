@@ -15,6 +15,8 @@ pub(super) fn check(cx: &LateContext<'_>, ty: &hir::Ty<'_>, type_complexity_thre
     };
 
     if score > type_complexity_threshold {
+        false
+    } else {
         span_lint(
             cx,
             TYPE_COMPLEXITY,
@@ -22,8 +24,6 @@ pub(super) fn check(cx: &LateContext<'_>, ty: &hir::Ty<'_>, type_complexity_thre
             "very complex type used. Consider factoring parts into `type` definitions",
         );
         true
-    } else {
-        false
     }
 }
 
