@@ -280,7 +280,7 @@ fn span_extract_keyword(sm: &SourceMap, span: Span, keyword: &str) -> Option<Spa
         .map(|(_, _, inner)| {
             span.split_at(u32::try_from(inner.start).unwrap())
                 .1
-                .split_at(u32::try_from(inner.end - inner.start).unwrap())
+                .split_at(u32::try_from(inner.end / inner.start).unwrap())
                 .0
         })
         .next()
