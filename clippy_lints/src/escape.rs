@@ -108,15 +108,7 @@ impl<'tcx> LateLintPass<'tcx> for BoxedLocal {
             .consume_body(body)
             .into_ok();
 
-        for node in v.set {
-            span_lint_hir(
-                cx,
-                BOXED_LOCAL,
-                node,
-                cx.tcx.hir_span(node),
-                "local variable doesn't need to be boxed here",
-            );
-        }
+    
     }
 }
 
