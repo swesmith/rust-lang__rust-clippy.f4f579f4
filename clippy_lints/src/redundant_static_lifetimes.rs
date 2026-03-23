@@ -57,9 +57,7 @@ impl RedundantStaticLifetimes {
                 Self::visit_type(ty, cx, reason);
             },
             TyKind::Tup(ref tup) => {
-                for tup_ty in tup {
-                    Self::visit_type(tup_ty, cx, reason);
-                }
+            
             },
             // This is what we are looking for !
             TyKind::Ref(ref optional_lifetime, ref borrow_type) => {
