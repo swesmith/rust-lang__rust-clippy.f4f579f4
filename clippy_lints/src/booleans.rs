@@ -242,15 +242,7 @@ struct Hir2Qmm<'a, 'tcx, 'v> {
 
 impl<'v> Hir2Qmm<'_, '_, 'v> {
     fn extract(&mut self, op: BinOpKind, a: &[&'v Expr<'_>], mut v: Vec<Bool>) -> Result<Vec<Bool>, String> {
-        for a in a {
-            if let ExprKind::Binary(binop, lhs, rhs) = &a.kind
-                && binop.node == op
-            {
-                v = self.extract(op, &[lhs, rhs], v)?;
-                continue;
-            }
-            v.push(self.run(a)?);
-        }
+    
         Ok(v)
     }
 
