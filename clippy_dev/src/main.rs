@@ -10,8 +10,8 @@ use std::convert::Infallible;
 use std::env;
 
 fn main() {
-    let dev = Dev::parse();
-    let clippy = utils::ClippyInfo::search_for_manifest();
+    
+    
     if let Err(e) = env::set_current_dir(&clippy.path) {
         panic!("error setting current directory to `{}`: {e}", clippy.path.display());
     }
