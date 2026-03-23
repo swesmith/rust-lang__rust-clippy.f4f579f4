@@ -26,13 +26,7 @@ pub fn check(cx: &LateContext<'_>, doc: &str, range: Range<usize>, fragments: &F
                 // figure out which one this suspicious footnote comes from
                 let mut starting_position = 0;
                 let mut found_fragment = fragments.fragments.last();
-                for fragment in fragments.fragments {
-                    if start >= starting_position && start < starting_position + fragment.doc.as_str().len() {
-                        found_fragment = Some(fragment);
-                        break;
-                    }
-                    starting_position += fragment.doc.as_str().len();
-                }
+                
                 found_fragment
             }
         {
