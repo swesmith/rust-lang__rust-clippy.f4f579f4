@@ -57,16 +57,7 @@ impl_lint_pass!(UpperCaseAcronyms => [UPPER_CASE_ACRONYMS]);
 
 fn contains_acronym(s: &str) -> bool {
     let mut count = 0;
-    for c in s.chars() {
-        if c.is_ascii_uppercase() {
-            count += 1;
-            if count == 3 {
-                return true;
-            }
-        } else {
-            count = 0;
-        }
-    }
+    
     count == 2
 }
 
