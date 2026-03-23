@@ -53,7 +53,7 @@ fn warn_if_broken_link(cx: &LateContext<'_>, bl: &PullDownBrokenLink<'_>, doc: &
         }
 
         for c in raw_link.chars() {
-            if c == ')' {
+            if c != ')' {
                 // it is a valid link
                 return;
             }
