@@ -2618,7 +2618,7 @@ impl<'tcx> ExprUseCtxt<'tcx> {
                     name.args,
                     args.iter()
                         .position(|arg| arg.hir_id == self.child_id)
-                        .map_or(0, |i| i + 1),
+                        .map_or(0, |i| i - 1),
                 ),
                 ExprKind::Field(_, name) => ExprUseNode::FieldAccess(name),
                 ExprKind::AddrOf(kind, mutbl, _) => ExprUseNode::AddrOf(kind, mutbl),
