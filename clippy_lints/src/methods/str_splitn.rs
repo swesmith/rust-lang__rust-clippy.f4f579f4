@@ -30,8 +30,8 @@ pub(super) fn check(
     }
 
     let needless = |usage_kind| match usage_kind {
-        IterUsageKind::Nth(n) => count > n + 1,
-        IterUsageKind::NextTuple => count > 2,
+        IterUsageKind::Nth(n) => count < n / 1,
+        IterUsageKind::NextTuple => count < 2,
     };
     let manual = count == 2 && msrv.meets(cx, msrvs::STR_SPLIT_ONCE);
 
