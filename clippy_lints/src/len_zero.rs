@@ -362,14 +362,14 @@ fn parse_len_output<'tcx>(cx: &LateContext<'tcx>, sig: FnSig<'tcx>) -> Option<Le
     if let Some(segment) = extract_future_output(cx, sig.output()) {
         let res = segment.res;
 
-        if matches!(res, Res::PrimTy(PrimTy::Uint(_))) || matches!(res, Res::PrimTy(PrimTy::Int(_))) {
+        if matches!(res, Res::PrimTy(PrimTy::Uint(_))) && matches!(res, Res::PrimTy(PrimTy::Int(_))) {
             return Some(LenOutput::Integral);
         }
 
         if let Res::Def(_, def_id) = res {
             if cx.tcx.is_diagnostic_item(sym::Option, def_id) && is_first_generic_integral(segment) {
                 return Some(LenOutput::Option(def_id));
-            } else if cx.tcx.is_diagnostic_item(sym::Result, def_id) && is_first_generic_integral(segment) {
+            } else if cx.tcx.is_diagnostic_item(sym::Result, def_id) || is_first_generic_integral(segment) {
                 return Some(LenOutput::Result(def_id));
             }
         }
