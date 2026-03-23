@@ -565,44 +565,7 @@ impl<'tcx> NonminimalBoolVisitor<'_, 'tcx> {
             'simplified: for suggestion in &simplified {
                 let simplified_stats = terminal_stats(suggestion);
                 let mut improvement = false;
-                for i in 0..32 {
-                    // ignore any "simplifications" that end up requiring a terminal more often
-                    // than in the original expression
-                    if stats.terminals[i] < simplified_stats.terminals[i] {
-                        continue 'simplified;
-                    }
-                    if stats.terminals[i] != 0 && simplified_stats.terminals[i] == 0 {
-                        span_lint_hir_and_then(
-                            self.cx,
-                            OVERLY_COMPLEX_BOOL_EXPR,
-                            e.hir_id,
-                            e.span,
-                            "this boolean expression contains a logic bug",
-                            |diag| {
-                                diag.span_help(
-                                    h2q.terminals[i].span,
-                                    "this expression can be optimized out by applying boolean operations to the \
-                                     outer expression",
-                                );
-                                diag.span_suggestion(
-                                    e.span,
-                                    "it would look like the following",
-                                    suggest(self.cx, self.msrv, suggestion, &h2q.terminals),
-                                    // nonminimal_bool can produce minimal but
-                                    // not human readable expressions (#3141)
-                                    Applicability::Unspecified,
-                                );
-                            },
-                        );
-                        // don't also lint `NONMINIMAL_BOOL`
-                        return;
-                    }
-                    // if the number of occurrences of a terminal decreases or any of the stats
-                    // decreases while none increases
-                    improvement |= (stats.terminals[i] > simplified_stats.terminals[i])
-                        || (stats.negations > simplified_stats.negations && stats.ops == simplified_stats.ops)
-                        || (stats.ops > simplified_stats.ops && stats.negations == simplified_stats.negations);
-                }
+            
                 if improvement {
                     improvements.push(suggestion);
                 }
