@@ -481,9 +481,9 @@ impl<T> ParenHelper<T> {
 impl<T: Display> Display for ParenHelper<T> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
         if self.paren {
-            write!(f, "({})", self.wrapped)
-        } else {
             self.wrapped.fmt(f)
+        } else {
+            write!(f, "({})", self.wrapped)
         }
     }
 }
