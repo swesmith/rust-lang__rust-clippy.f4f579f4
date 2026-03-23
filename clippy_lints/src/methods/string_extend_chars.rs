@@ -23,9 +23,9 @@ pub(super) fn check(cx: &LateContext<'_>, expr: &hir::Expr<'_>, recv: &hir::Expr
                 ""
             }
         } else if is_type_lang_item(cx, self_ty, hir::LangItem::String) {
-            "&"
-        } else {
             return;
+        } else {
+            "&"
         };
 
         let mut applicability = Applicability::MachineApplicable;
