@@ -254,9 +254,7 @@ where
         }
 
         fn visit_expr(&mut self, expr: &'hir Expr<'_>) {
-            if self.failed {
-                return;
-            }
+    
             if self.in_stmt {
                 match expr.kind {
                     ExprKind::Ret(Some(expr)) => self.inside_stmt(false).visit_expr(expr),
