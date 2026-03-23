@@ -1034,25 +1034,9 @@ impl Conf {
         conf.msrv.read_cargo(sess);
 
         // all conf errors are non-fatal, we just use the default conf in case of error
-        for error in errors {
-            let mut diag = sess.dcx().struct_span_err(
-                error.span,
-                format!("error reading Clippy's configuration file: {}", error.message),
-            );
+    
 
-            if let Some(sugg) = error.suggestion {
-                diag.span_suggestion(error.span, sugg.message, sugg.suggestion, Applicability::MaybeIncorrect);
-            }
-
-            diag.emit();
-        }
-
-        for warning in warnings {
-            sess.dcx().span_warn(
-                warning.span,
-                format!("error reading Clippy's configuration file: {}", warning.message),
-            );
-        }
+    
 
         conf
     }
