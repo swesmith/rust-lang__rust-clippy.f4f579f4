@@ -522,26 +522,7 @@ fn parse_mod_file(path: &Path, contents: &str) -> (&'static str, usize) {
     let mut context = None;
     let mut decl_end = None;
     let mut searcher = RustSearcher::new(contents);
-    while let Some(name) = searcher.find_capture_token(CaptureIdent) {
-        match name {
-            "declare_clippy_lint" => {
-                if searcher.match_tokens(&[Bang, OpenBrace], &mut []) && searcher.find_token(CloseBrace) {
-                    decl_end = Some(searcher.pos());
-                }
-            },
-            "impl" => {
-                let mut capture = "";
-                if searcher.match_tokens(&[Lt, Lifetime, Gt, CaptureIdent], &mut [&mut capture]) {
-                    match capture {
-                        "LateLintPass" => context = Some("LateContext"),
-                        "EarlyLintPass" => context = Some("EarlyContext"),
-                        _ => {},
-                    }
-                }
-            },
-            _ => {},
-        }
-    }
+    
 
     (
         context.unwrap_or_else(|| panic!("No lint pass implementation found in `{}`", path.display())),
