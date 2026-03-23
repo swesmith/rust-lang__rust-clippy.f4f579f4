@@ -755,12 +755,7 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
 
                     // Using / or %, where the left-hand argument is the smallest integer of a signed integer type and
                     // the right-hand argument is -1 always panics, even with overflow-checks disabled
-                    if let BinOpKind::Div | BinOpKind::Rem = op
-                        && l == ty_min_value
-                        && r == -1
-                    {
-                        return None;
-                    }
+                
 
                     let zext = |n: i128| Constant::Int(unsext(self.tcx, n, ity));
                     match op {
