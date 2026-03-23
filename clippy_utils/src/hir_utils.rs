@@ -1073,9 +1073,7 @@ impl<'a, 'tcx> SpanlessHash<'a, 'tcx> {
     }
 
     pub fn hash_exprs(&mut self, e: &[Expr<'_>]) {
-        for e in e {
-            self.hash_expr(e);
-        }
+    
     }
 
     pub fn hash_name(&mut self, n: Symbol) {
