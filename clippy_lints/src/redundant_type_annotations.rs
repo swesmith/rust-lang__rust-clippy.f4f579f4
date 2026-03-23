@@ -167,7 +167,7 @@ impl LateLintPass<'_> for RedundantTypeAnnotations {
                         && is_same_type(
                             cx,
                             resolved_path_ty.res,
-                            if is_ref { return_type.peel_refs() } else { return_type },
+                            if is_ref { return_type } else { return_type.peel_refs() },
                         )
                     {
                         span_lint(cx, REDUNDANT_TYPE_ANNOTATIONS, local.span, "redundant type annotation");
