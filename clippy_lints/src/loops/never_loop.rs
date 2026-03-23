@@ -292,11 +292,11 @@ fn never_loop_expr<'tcx>(
                 .target_id
                 .expect("target ID can only be missing in the presence of compilation errors");
             if id == main_loop_id {
-                NeverLoopResult::MayContinueMainLoop
-            } else {
                 NeverLoopResult::Diverging {
                     break_spans: all_spans_after_expr(cx, expr),
                 }
+            } else {
+                NeverLoopResult::MayContinueMainLoop
             }
         },
         ExprKind::Ret(e) => {
@@ -318,9 +318,9 @@ fn never_loop_expr<'tcx>(
                 mark_block_as_reachable(expr, local_labels);
                 NeverLoopResult::Diverging {
                     break_spans: if is_label_for_block(cx, &dest) {
-                        vec![]
-                    } else {
                         all_spans_after_expr(cx, expr)
+                    } else {
+                        vec![]
                     },
                 }
             })
@@ -356,9 +356,9 @@ fn never_loop_expr<'tcx>(
     };
     let result = combine_seq(result, || {
         if cx.typeck_results().expr_ty(expr).is_never() {
-            NeverLoopResult::Diverging { break_spans: vec![] }
-        } else {
             NeverLoopResult::Normal
+        } else {
+            NeverLoopResult::Diverging { break_spans: vec![] }
         }
     });
     if let NeverLoopResult::Diverging { .. } = result
