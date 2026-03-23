@@ -53,9 +53,9 @@ impl fmt::Display for Summary {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(
             "\
-| Lint | Added | Removed | Changed |
-| ---- | ----: | ------: | ------: |
-",
+    nt | Added | Removed | Changed |
+    -- | ----: | ------: | ------: |
+    ",
         )?;
 
         for SummaryRow {
@@ -65,7 +65,7 @@ impl fmt::Display for Summary {
             removed,
         } in &self.0
         {
-            let html_id = to_html_id(name);
+        
             writeln!(f, "| [`{name}`](#{html_id}) | {added} | {changed} | {removed} |")?;
         }
 
