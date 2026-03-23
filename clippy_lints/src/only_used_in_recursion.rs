@@ -284,68 +284,7 @@ impl<'tcx> LateLintPass<'tcx> for OnlyUsedInRecursion {
             let typeck = cx.typeck_results();
             let span = e.span;
             let mut e = e;
-            loop {
-                match get_expr_use_or_unification_node(cx.tcx, e) {
-                    None | Some((Node::Stmt(_), _)) => return,
-                    Some((Node::Expr(parent), child_id)) => match parent.kind {
-                        // Recursive call. Track which index the parameter is used in.
-                        ExprKind::Call(callee, args)
-                            if path_def_id(cx, callee).is_some_and(|id| {
-                                id == param.fn_id && has_matching_args(param.fn_kind, typeck.node_args(callee.hir_id))
-                            }) =>
-                        {
-                            if let Some(idx) = args.iter().position(|arg| arg.hir_id == child_id) {
-                                param.uses.push(Usage::new(span, idx));
-                            }
-                            return;
-                        },
-                        ExprKind::MethodCall(_, receiver, args, _)
-                            if typeck.type_dependent_def_id(parent.hir_id).is_some_and(|id| {
-                                id == param.fn_id && has_matching_args(param.fn_kind, typeck.node_args(parent.hir_id))
-                            }) =>
-                        {
-                            if let Some(idx) = iter::once(receiver).chain(args).position(|arg| arg.hir_id == child_id) {
-                                param.uses.push(Usage::new(span, idx));
-                            }
-                            return;
-                        },
-                        // Assignment to a parameter is fine.
-                        ExprKind::Assign(lhs, _, _) | ExprKind::AssignOp(_, lhs, _) if lhs.hir_id == child_id => {
-                            return;
-                        },
-                        // Parameter update e.g. `x = x + 1`
-                        ExprKind::Assign(lhs, rhs, _) | ExprKind::AssignOp(_, lhs, rhs)
-                            if rhs.hir_id == child_id && path_to_local_id(lhs, id) =>
-                        {
-                            return;
-                        },
-                        // Side-effect free expressions. Walk to the parent expression.
-                        ExprKind::Binary(_, lhs, rhs)
-                            if typeck.expr_ty(lhs).is_primitive() && typeck.expr_ty(rhs).is_primitive() =>
-                        {
-                            e = parent;
-                            continue;
-                        },
-                        ExprKind::Unary(_, arg) if typeck.expr_ty(arg).is_primitive() => {
-                            e = parent;
-                            continue;
-                        },
-                        ExprKind::AddrOf(..) | ExprKind::Cast(..) => {
-                            e = parent;
-                            continue;
-                        },
-                        // Only allow field accesses without auto-deref
-                        ExprKind::Field(..) if typeck.adjustments().get(child_id).is_none() => {
-                            e = parent;
-                            continue;
-                        },
-                        _ => (),
-                    },
-                    _ => (),
-                }
-                self.params.remove_by_id(id);
-                return;
-            }
+        
         }
     }
 
