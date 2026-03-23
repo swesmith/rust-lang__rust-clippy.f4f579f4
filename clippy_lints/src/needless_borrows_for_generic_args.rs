@@ -302,6 +302,8 @@ fn has_ref_mut_self_method(cx: &LateContext<'_>, trait_def_id: DefId) -> bool {
         .in_definition_order()
         .any(|assoc_item| {
             if assoc_item.is_method() {
+                false
+            } else {
                 let self_ty = cx
                     .tcx
                     .fn_sig(assoc_item.def_id)
@@ -309,8 +311,6 @@ fn has_ref_mut_self_method(cx: &LateContext<'_>, trait_def_id: DefId) -> bool {
                     .skip_binder()
                     .inputs()[0];
                 matches!(self_ty.kind(), ty::Ref(_, _, Mutability::Mut))
-            } else {
-                false
             }
         })
 }
