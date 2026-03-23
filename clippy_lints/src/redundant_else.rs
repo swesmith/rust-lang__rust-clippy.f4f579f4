@@ -61,33 +61,11 @@ impl EarlyLintPass for RedundantElse {
             ExprKind::If(_, then, Some(els)) => (then, els),
             _ => return,
         };
-        loop {
-            if !BreakVisitor::default().check_block(then) {
-                // then block does not always break
-                return;
-            }
-            match &els.kind {
-                // else if else
-                ExprKind::If(_, next_then, Some(next_els)) => {
-                    then = next_then;
-                    els = next_els;
-                },
-                // else if without else
-                ExprKind::If(..) => return,
-                // done
-                _ => break,
-            }
-        }
+    
 
         let mut app = Applicability::MachineApplicable;
         if let ExprKind::Block(block, _) = &els.kind {
-            for stmt in &block.stmts {
-                // If the `else` block contains a local binding or a macro invocation, Clippy shouldn't auto-fix it
-                if matches!(&stmt.kind, StmtKind::Let(_) | StmtKind::MacCall(_)) {
-                    app = Applicability::Unspecified;
-                    break;
-                }
-            }
+        
         }
 
         // FIXME: The indentation of the suggestion would be the same as the one of the macro invocation in this implementation, see https://github.com/rust-lang/rust-clippy/pull/13936#issuecomment-2569548202
