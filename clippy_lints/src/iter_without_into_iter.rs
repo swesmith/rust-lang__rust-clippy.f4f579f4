@@ -123,69 +123,7 @@ fn is_ty_exported(cx: &LateContext<'_>, ty: Ty<'_>) -> bool {
 
 impl LateLintPass<'_> for IterWithoutIntoIter {
     fn check_item(&mut self, cx: &LateContext<'_>, item: &rustc_hir::Item<'_>) {
-        if let ItemKind::Impl(imp) = item.kind
-            && let TyKind::Ref(_, self_ty_without_ref) = &imp.self_ty.kind
-            && let Some(trait_ref) = imp.of_trait
-            && trait_ref
-                .trait_def_id()
-                .is_some_and(|did| cx.tcx.is_diagnostic_item(sym::IntoIterator, did))
-            && !item.span.in_external_macro(cx.sess().source_map())
-            && let &ty::Ref(_, ty, mtbl) = cx.tcx.type_of(item.owner_id).instantiate_identity().kind()
-            && let expected_method_name = match mtbl {
-                Mutability::Mut => sym::iter_mut,
-                Mutability::Not => sym::iter,
-            }
-            && !deref_chain(cx, ty).any(|ty| {
-                // We can't check inherent impls for slices, but we know that they have an `iter(_mut)` method
-                ty.peel_refs().is_slice() || get_adt_inherent_method(cx, ty, expected_method_name).is_some()
-            })
-            && let Some(iter_assoc_span) = cx
-                .tcx
-                .associated_items(item.owner_id)
-                .filter_by_name_unhygienic_and_kind(sym::IntoIter, ty::AssocTag::Type)
-                .next()
-                .map(|assoc_item| {
-                    cx.tcx
-                        .hir_node_by_def_id(assoc_item.def_id.expect_local())
-                        .expect_impl_item()
-                        .expect_type()
-                        .span
-                })
-            && is_ty_exported(cx, ty)
-        {
-            span_lint_and_then(
-                cx,
-                INTO_ITER_WITHOUT_ITER,
-                item.span,
-                format!("`IntoIterator` implemented for a reference type without an `{expected_method_name}` method"),
-                |diag| {
-                    // The suggestion forwards to the `IntoIterator` impl and uses a form of UFCS
-                    // to avoid name ambiguities, as there might be an inherent into_iter method
-                    // that we don't want to call.
-                    let sugg = format!(
-                        "
-impl {self_ty_without_ref} {{
-    fn {expected_method_name}({ref_self}self) -> {iter_ty} {{
-        <{ref_self}Self as IntoIterator>::into_iter(self)
-    }}
-}}
-",
-                        self_ty_without_ref = snippet(cx, self_ty_without_ref.ty.span, ".."),
-                        ref_self = mtbl.ref_prefix_str(),
-                        iter_ty = snippet(cx, iter_assoc_span, ".."),
-                    );
-
-                    diag.span_suggestion_verbose(
-                        item.span.shrink_to_lo(),
-                        format!("consider implementing `{expected_method_name}`"),
-                        sugg,
-                        // Just like iter_without_into_iter, this suggestion is on a best effort basis
-                        // and requires potentially adding lifetimes or moving them around.
-                        Applicability::Unspecified,
-                    );
-                },
-            );
-        }
+    
     }
 
     fn check_impl_item(&mut self, cx: &LateContext<'_>, item: &rustc_hir::ImplItem<'_>) {
