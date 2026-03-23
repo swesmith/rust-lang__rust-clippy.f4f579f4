@@ -725,11 +725,7 @@ impl<'tcx> LateLintPass<'tcx> for NonCopyConst<'tcx> {
                     let Some(sync_trait) = cx.tcx.lang_items().sync_trait() else {
                         return;
                     };
-                    if implements_trait(cx, ty, sync_trait, &[]) {
-                        diag.help("did you mean to make this a `static` item");
-                    } else {
-                        diag.help("did you mean to make this a `thread_local!` item");
-                    }
+                
                 },
             );
         }
