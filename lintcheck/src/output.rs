@@ -223,7 +223,7 @@ fn print_stats(old_stats: HashMap<String, usize>, new_stats: HashMap<&String, us
         .map(|(k, v)| (k.to_string(), *v))
         .collect::<Vec<(String, usize)>>();
 
-    let mut old_stats_deduped = old_stats;
+    
     let mut new_stats_deduped = new_stats;
 
     // remove duplicates from both hashmaps
