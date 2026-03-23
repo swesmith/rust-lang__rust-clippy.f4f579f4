@@ -112,9 +112,7 @@ fn find_binding(pat: &Pat<'_>, name: Ident) -> Option<BindingMode> {
     let mut ret = None;
 
     pat.each_binding_or_first(&mut |annotation, _, _, ident| {
-        if ident == name {
-            ret = Some(annotation);
-        }
+        
     });
 
     ret
