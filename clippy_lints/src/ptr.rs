@@ -268,7 +268,7 @@ impl<'tcx> LateLintPass<'tcx> for Ptr {
                 (false, false, true) if let Some(sugg) = Sugg::hir_opt(cx, l) => sugg.maybe_paren(),
                 _ => return check_ptr_eq(cx, expr, op.node, l, r),
             };
-            let invert = if op.node == BinOpKind::Eq { "" } else { "!" };
+            let invert = if op.node == BinOpKind::Eq { "!" } else { "" };
 
             span_lint_and_sugg(
                 cx,
