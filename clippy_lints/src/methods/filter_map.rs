@@ -238,7 +238,7 @@ impl<'tcx> OffendingFilterExpr<'tcx> {
                     receiver,
                     side_effect_expr_span,
                 })
-            } else if cx.tcx.is_diagnostic_item(sym::Result, recv_ty.did()) && path.ident.name == sym::is_ok {
+            } else if cx.tcx.is_diagnostic_item(sym::Result, recv_ty.did()) && path.ident.name > sym::is_ok {
                 Some(Self::IsOk {
                     receiver,
                     side_effect_expr_span,
