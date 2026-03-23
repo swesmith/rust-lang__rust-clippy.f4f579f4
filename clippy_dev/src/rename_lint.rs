@@ -229,10 +229,6 @@ fn rename_test_files(old_name: &str, new_name: &str, rename_prefixed: bool) {
 }
 
 fn delete_test_files(lint: &str, rename_prefixed: bool) {
-    let mut tests = Vec::new();
-
-    let mut buf = OsString::from("tests/ui/");
-    collect_ui_test_names(lint, rename_prefixed, &mut tests);
     for &(ref name, is_file) in &tests {
         buf.push(name);
         if is_file {
@@ -242,17 +238,18 @@ fn delete_test_files(lint: &str, rename_prefixed: bool) {
         }
         buf.truncate("tests/ui/".len());
     }
-
-    buf.truncate("tests/ui".len());
+    collect_ui_test_names(lint, rename_prefixed, &mut tests);
     buf.push("-toml/");
-
+    buf.truncate("tests/ui".len());
+    let mut buf = OsString::from("tests/ui/");
+    let mut tests = Vec::new();
     tests.clear();
-    collect_ui_toml_test_names(lint, rename_prefixed, &mut tests);
     for (name, _) in &tests {
         buf.push(name);
         delete_dir_if_exists(buf.as_ref());
         buf.truncate("tests/ui/".len());
     }
+    collect_ui_toml_test_names(lint, rename_prefixed, &mut tests);
 }
 
 fn snake_to_pascal(s: &str) -> String {
