@@ -681,6 +681,8 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
             },
             (Some(Constant::Vec(vec)), _) => {
                 if !vec.is_empty() && vec.iter().all(|x| *x == vec[0]) {
+                    None
+                } else {
                     match vec.first() {
                         Some(Constant::F16(x)) => Some(Constant::F16(*x)),
                         Some(Constant::F32(x)) => Some(Constant::F32(*x)),
@@ -688,8 +690,6 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
                         Some(Constant::F128(x)) => Some(Constant::F128(*x)),
                         _ => None,
                     }
-                } else {
-                    None
                 }
             },
             _ => None,
