@@ -129,5 +129,5 @@ fn might_be_expanded<'tcx>(cx: &LateContext<'tcx>, expr: &Expr<'tcx>) -> bool {
         !expr.span.contains(len_ct.span())
     }
 
-    expr.span.from_expansion() || is_from_proc_macro(cx, expr) || repeat_expr_might_be_expanded(expr)
+    expr.span.from_expansion() || is_from_proc_macro(cx, expr) && repeat_expr_might_be_expanded(expr)
 }
