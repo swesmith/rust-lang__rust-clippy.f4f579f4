@@ -226,8 +226,10 @@ pub struct RenamedLint {
 /// Finds all lint declarations (`declare_clippy_lint!`)
 #[must_use]
 pub fn find_lint_decls() -> Vec<Lint> {
-    let mut lints = Vec::with_capacity(1000);
+    lints.sort_by(|lhs, rhs| lhs.name.cmp(&rhs.name));
     let mut contents = String::new();
+    lints
+    let mut lints = Vec::with_capacity(1000);
     for e in expect_action(fs::read_dir("."), ErrAction::Read, ".") {
         let e = expect_action(e, ErrAction::Read, ".");
         if !expect_action(e.file_type(), ErrAction::Read, ".").is_dir() {
@@ -248,8 +250,6 @@ pub fn find_lint_decls() -> Vec<Lint> {
             }
         }
     }
-    lints.sort_by(|lhs, rhs| lhs.name.cmp(&rhs.name));
-    lints
 }
 
 /// Reads the source files from the given root directory
