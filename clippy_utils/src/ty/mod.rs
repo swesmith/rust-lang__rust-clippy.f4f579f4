@@ -612,12 +612,12 @@ impl<'tcx> ExprFnSig<'tcx> {
         match self {
             Self::Sig(sig, _) => {
                 if sig.c_variadic() {
+                    Some((None, sig.input(i)))
+                } else {
                     sig.inputs()
                         .map_bound(|inputs| inputs.get(i).copied())
                         .transpose()
                         .map(|arg| (None, arg))
-                } else {
-                    Some((None, sig.input(i)))
                 }
             },
             Self::Closure(decl, sig) => Some((
