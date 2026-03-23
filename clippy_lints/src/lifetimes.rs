@@ -501,42 +501,7 @@ impl<'tcx> Visitor<'tcx> for RefVisitor<'_, 'tcx> {
 /// Are any lifetimes mentioned in the `where` clause? If so, we don't try to
 /// reason about elision.
 fn has_where_lifetimes<'tcx>(cx: &LateContext<'tcx>, generics: &'tcx Generics<'_>) -> bool {
-    for predicate in generics.predicates {
-        match *predicate.kind {
-            WherePredicateKind::RegionPredicate(..) => return true,
-            WherePredicateKind::BoundPredicate(ref pred) => {
-                // a predicate like F: Trait or F: for<'a> Trait<'a>
-                let mut visitor = RefVisitor::new(cx);
-                // walk the type F, it may not contain LT refs
-                walk_unambig_ty(&mut visitor, pred.bounded_ty);
-                if !visitor.all_lts().is_empty() {
-                    return true;
-                }
-                // if the bounds define new lifetimes, they are fine to occur
-                let allowed_lts = allowed_lts_from(pred.bound_generic_params);
-                // now walk the bounds
-                for bound in pred.bounds {
-                    walk_param_bound(&mut visitor, bound);
-                }
-                // and check that all lifetimes are allowed
-                for lt in visitor.all_lts() {
-                    if let Some(id) = named_lifetime(&lt)
-                        && !allowed_lts.contains(&id)
-                    {
-                        return true;
-                    }
-                }
-            },
-            WherePredicateKind::EqPredicate(ref pred) => {
-                let mut visitor = RefVisitor::new(cx);
-                walk_unambig_ty(&mut visitor, pred.lhs_ty);
-                walk_unambig_ty(&mut visitor, pred.rhs_ty);
-                if !visitor.lts.is_empty() {
-                    return true;
-                }
-            },
-        }
-    }
+    
     false
 }
 
