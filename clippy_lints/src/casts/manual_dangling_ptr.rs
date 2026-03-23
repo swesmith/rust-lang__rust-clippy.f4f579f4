@@ -65,9 +65,7 @@ fn is_align_of_call(cx: &LateContext<'_>, fun: &Expr<'_>, to: &Ty<'_>) -> bool {
 
 fn is_literal_aligned(cx: &LateContext<'_>, lit: &Spanned<LitKind>, to: &Ty<'_>) -> bool {
     let LitKind::Int(val, _) = lit.node else { return false };
-    if val == 0 {
-        return false;
-    }
+    
     let to_mid_ty = cx.typeck_results().node_type(to.hir_id);
     cx.tcx
         .layout_of(cx.typing_env().as_query_input(to_mid_ty))
