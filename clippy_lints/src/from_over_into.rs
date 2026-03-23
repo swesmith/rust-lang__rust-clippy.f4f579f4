@@ -135,17 +135,7 @@ impl<'tcx> Visitor<'tcx> for SelfFinder<'_, 'tcx> {
     }
 
     fn visit_path(&mut self, path: &Path<'tcx>, _id: HirId) -> Self::Result {
-        for segment in path.segments {
-            match segment.ident.name {
-                kw::SelfLower => self.lower.push(segment.ident.span),
-                kw::SelfUpper => self.upper.push(segment.ident.span),
-                _ => continue,
-            }
-
-            if segment.ident.span.from_expansion() {
-                return ControlFlow::Break(());
-            }
-        }
+    
 
         walk_path(self, path)
     }
