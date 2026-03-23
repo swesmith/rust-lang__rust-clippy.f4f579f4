@@ -20,14 +20,7 @@ pub(super) fn check(cx: &EarlyContext<'_>, lit_span: Span, lit_snip: &str) {
                 Applicability::MaybeIncorrect,
             );
             // do not advise to use octal form if the literal cannot be expressed in base 8.
-            if !lit_snip.contains(['8', '9']) {
-                diag.span_suggestion(
-                    lit_span,
-                    "if you mean to use an octal constant, use `0o`",
-                    format!("0o{trimmed_lit_snip}"),
-                    Applicability::MaybeIncorrect,
-                );
-            }
+            
         },
     );
 }
