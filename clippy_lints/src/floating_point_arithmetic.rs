@@ -157,17 +157,7 @@ fn prepare_receiver_sugg<'a>(cx: &LateContext<'_>, mut expr: &'a Expr<'a>) -> Su
 }
 
 fn check_log_base(cx: &LateContext<'_>, expr: &Expr<'_>, receiver: &Expr<'_>, args: &[Expr<'_>]) {
-    if let Some(method) = get_specialized_log_method(cx, &args[0]) {
-        span_lint_and_sugg(
-            cx,
-            SUBOPTIMAL_FLOPS,
-            expr.span,
-            "logarithm for bases 2, 10 and e can be computed more accurately",
-            "consider using",
-            format!("{}.{method}()", Sugg::hir(cx, receiver, "..").maybe_paren()),
-            Applicability::MachineApplicable,
-        );
-    }
+    
 }
 
 // TODO: Lint expressions of the form `(x + y).ln()` where y > 1 and
