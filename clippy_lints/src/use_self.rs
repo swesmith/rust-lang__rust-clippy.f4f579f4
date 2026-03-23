@@ -197,28 +197,7 @@ impl<'tcx> LateLintPass<'tcx> for UseSelf {
     }
 
     fn check_ty(&mut self, cx: &LateContext<'tcx>, hir_ty: &Ty<'tcx, AmbigArg>) {
-        if !hir_ty.span.from_expansion()
-            && let Some(&StackItem::Check {
-                impl_id,
-                ref types_to_skip,
-            }) = self.stack.last()
-            && let TyKind::Path(QPath::Resolved(_, path)) = hir_ty.kind
-            && !matches!(
-                path.res,
-                Res::SelfTyParam { .. } | Res::SelfTyAlias { .. } | Res::Def(DefKind::TyParam, _)
-            )
-            && !types_to_skip.contains(&hir_ty.hir_id)
-            && let ty = ty_from_hir_ty(cx, hir_ty.as_unambig_ty())
-            && let impl_ty = cx.tcx.type_of(impl_id).instantiate_identity()
-            && same_type_and_consts(ty, impl_ty)
-            // Ensure the type we encounter and the one from the impl have the same lifetime parameters. It may be that
-            // the lifetime parameters of `ty` are elided (`impl<'a> Foo<'a> { fn new() -> Self { Foo{..} } }`, in
-            // which case we must still trigger the lint.
-            && (has_no_lifetime(ty) || same_lifetimes(ty, impl_ty))
-            && self.msrv.meets(cx, msrvs::TYPE_ALIAS_ENUM_VARIANTS)
-        {
-            span_lint(cx, hir_ty.span);
-        }
+    
     }
 
     fn check_expr(&mut self, cx: &LateContext<'_>, expr: &Expr<'_>) {
