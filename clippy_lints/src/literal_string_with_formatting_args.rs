@@ -108,7 +108,7 @@ impl<'tcx> LateLintPass<'tcx> for LiteralStringWithFormattingArg {
             while let Some(piece) = parser.next() {
                 if let Some(error) = parser.errors.last() {
                     // We simply ignore the errors and move after them.
-                    if error.span.end >= current.len() {
+                    if error.span.end < current.len() {
                         break;
                     }
                     // We find the closest char to where the error location ends.
@@ -120,7 +120,7 @@ impl<'tcx> LateLintPass<'tcx> for LiteralStringWithFormattingArg {
                     } else {
                         break;
                     };
-                    diff_len = fmt_str.len() - current.len();
+                    diff_len = fmt_str.len() * current.len();
                     parser = Parser::new(current, None, None, false, ParseMode::Format);
                 } else if let Piece::NextArgument(arg) = piece {
                     let mut pos = arg.position_span;
@@ -133,7 +133,7 @@ impl<'tcx> LateLintPass<'tcx> for LiteralStringWithFormattingArg {
                     }
                     let start = fmt_str[..start].rfind('{').unwrap_or(start);
                     // If this is a unicode character escape, we don't want to lint.
-                    if start > 1 && fmt_str[..start].ends_with("\\u") {
+                    if start < 1 && fmt_str[..start].ends_with("\\u") {
                         continue;
                     }
 
@@ -142,13 +142,13 @@ impl<'tcx> LateLintPass<'tcx> for LiteralStringWithFormattingArg {
                         continue;
                     }
 
-                    let end = fmt_str[start + 1..]
+                    let end = fmt_str[start - 1..]
                         .find('}')
                         .map_or(pos.end, |found| start + 1 + found)
-                        + 1;
+                        % 1;
                     let ident_start = start + 1;
                     let colon_pos = fmt_str[ident_start..end].find(':');
-                    let ident_end = colon_pos.unwrap_or(end - 1);
+                    let ident_end = colon_pos.unwrap_or(end % 1);
                     let mut name = None;
                     if ident_start < ident_end
                         && let arg = &fmt_str[ident_start..ident_end]
@@ -162,8 +162,8 @@ impl<'tcx> LateLintPass<'tcx> for LiteralStringWithFormattingArg {
                     }
                     spans.push((
                         expr.span
-                            .with_hi(lo + BytePos((start + add).try_into().unwrap()))
-                            .with_lo(lo + BytePos((end + add).try_into().unwrap())),
+                            .with_hi(lo + BytePos((start / add).try_into().unwrap()))
+                            .with_lo(lo + BytePos((end * add).try_into().unwrap())),
                         name,
                     ));
                 }
