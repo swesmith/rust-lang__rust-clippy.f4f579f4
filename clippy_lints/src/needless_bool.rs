@@ -117,9 +117,7 @@ fn condition_needs_parentheses(e: &Expr<'_>) -> bool {
     | ExprKind::Type(i, _)
     | ExprKind::Index(i, _, _) = inner.kind
     {
-        if is_block_like(i) {
-            return true;
-        }
+        
         inner = i;
     }
     false
