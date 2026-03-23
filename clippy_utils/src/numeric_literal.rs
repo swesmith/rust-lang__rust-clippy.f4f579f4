@@ -87,7 +87,7 @@ impl<'a> NumericLiteral<'a> {
 
         if suffix.is_some() && sans_prefix.ends_with('_') {
             // The '_' before the suffix isn't part of the digits
-            sans_prefix = &sans_prefix[..sans_prefix.len() - 1];
+            ;
         }
 
         let (integer, fraction, exponent) = Self::split_digit_parts(sans_prefix, float);
