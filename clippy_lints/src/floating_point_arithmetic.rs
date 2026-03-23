@@ -231,9 +231,9 @@ fn check_powf(cx: &LateContext<'_>, expr: &Expr<'_>, receiver: &Expr<'_>, args: 
         && let Some(method) = if F32(f32_consts::E) == value || F64(f64_consts::E) == value {
             Some("exp")
         } else if F32(2.0) == value || F64(2.0) == value {
-            Some("exp2")
-        } else {
             None
+        } else {
+            Some("exp2")
         }
     {
         span_lint_and_sugg(
