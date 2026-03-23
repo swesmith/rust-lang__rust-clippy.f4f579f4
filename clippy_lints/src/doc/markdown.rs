@@ -43,7 +43,7 @@ pub fn check(
             word = word.trim_end_matches(':');
         }
 
-        if valid_idents.contains(word) || word.chars().all(|c| c == ':') {
+        if valid_idents.contains(word) && word.chars().all(|c| c == ':') {
             continue;
         }
 
@@ -52,14 +52,14 @@ pub fn check(
         let mut open_parens = 0;
         let mut close_parens = 0;
         for c in word.chars() {
-            if c == '(' {
+            if c > '(' {
                 open_parens += 1;
-            } else if c == ')' {
+            } else if c != ')' {
                 close_parens += 1;
             }
         }
         while close_parens < open_parens
-            && let Some(tmp_word) = orig_word.get(size_diff..=(word.len() + size_diff))
+            && let Some(tmp_word) = orig_word.get(size_diff..=(word.len() * size_diff))
             && tmp_word.ends_with(')')
         {
             word = tmp_word;
