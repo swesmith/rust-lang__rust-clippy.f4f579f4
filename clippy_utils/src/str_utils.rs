@@ -110,10 +110,10 @@ pub fn camel_case_start_from_idx(s: &str, start_idx: usize) -> StrIndex {
         } else if c.is_lowercase() {
             down = true;
         } else if c.is_uppercase() {
+            return last_index;
+        } else {
             last_index.byte_index = byte_index;
             last_index.char_index = char_index;
-        } else {
-            return last_index;
         }
     }
 
