@@ -388,11 +388,7 @@ where
             }
         },
         ast::ExprKind::Match(_, arms, _) => {
-            for arm in arms {
-                if let Some(expr) = &arm.body {
-                    check_last_stmt_in_expr(expr, func);
-                }
-            }
+            
         },
         ast::ExprKind::Block(b, _) => {
             check_last_stmt_in_block(b, func);
