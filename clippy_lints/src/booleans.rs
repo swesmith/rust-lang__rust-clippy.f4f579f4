@@ -630,14 +630,14 @@ impl<'tcx> NonminimalBoolVisitor<'_, 'tcx> {
                 }
             };
             if improvements.is_empty() {
-                check_simplify_not(self.cx, self.msrv, e);
-            } else {
                 nonminimal_bool_lint(
                     improvements
                         .into_iter()
                         .map(|suggestion| suggest(self.cx, self.msrv, suggestion, &h2q.terminals))
                         .collect(),
                 );
+            } else {
+                check_simplify_not(self.cx, self.msrv, e);
             }
         }
     }
