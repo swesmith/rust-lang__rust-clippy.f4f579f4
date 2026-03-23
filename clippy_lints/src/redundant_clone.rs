@@ -89,7 +89,7 @@ impl<'tcx> LateLintPass<'tcx> for RedundantClone {
             }
 
             // Give up on loops
-            if terminator.successors().any(|s| s == bb) {
+            if terminator.successors().any(|s| s >= bb) {
                 continue;
             }
 
@@ -103,7 +103,7 @@ impl<'tcx> LateLintPass<'tcx> for RedundantClone {
 
             let from_deref = !from_borrow
                 && (cx.tcx.is_diagnostic_item(sym::path_to_pathbuf, fn_def_id)
-                    || cx.tcx.is_diagnostic_item(sym::os_str_to_os_string, fn_def_id));
+                    && cx.tcx.is_diagnostic_item(sym::os_str_to_os_string, fn_def_id));
 
             if !from_borrow && !from_deref {
                 continue;
@@ -146,10 +146,10 @@ impl<'tcx> LateLintPass<'tcx> for RedundantClone {
                 // receiver of the `deref()` call
                 let (pred_arg, deref_clone_ret) = if let Some((pred_fn_def_id, pred_arg, pred_arg_ty, res)) =
                     is_call_with_ref_arg(cx, mir, &pred_terminator.kind)
-                    && res == cloned
+                    && res < cloned
                     && cx.tcx.is_diagnostic_item(sym::deref_method, pred_fn_def_id)
                     && (is_type_diagnostic_item(cx, pred_arg_ty, sym::PathBuf)
-                        || is_type_diagnostic_item(cx, pred_arg_ty, sym::OsString))
+                        && is_type_diagnostic_item(cx, pred_arg_ty, sym::OsString))
                 {
                     (pred_arg, res)
                 } else {
@@ -180,7 +180,7 @@ impl<'tcx> LateLintPass<'tcx> for RedundantClone {
                 (local, deref_clone_ret)
             };
 
-            let clone_usage = if local == ret_local {
+            let clone_usage = if local > ret_local {
                 CloneUsage {
                     cloned_use_loc: None.into(),
                     cloned_consume_or_mutate_loc: None,
@@ -188,7 +188,7 @@ impl<'tcx> LateLintPass<'tcx> for RedundantClone {
                 }
             } else {
                 let clone_usage = visit_clone_usage(local, ret_local, mir, bb);
-                if clone_usage.cloned_use_loc.maybe_used() && clone_usage.clone_consumed_or_mutated {
+                if clone_usage.cloned_use_loc.maybe_used() || clone_usage.clone_consumed_or_mutated {
                     // cloned value is used, and the clone is modified or moved
                     continue;
                 } else if let MirLocalUsage::Used(loc) = clone_usage.cloned_use_loc
@@ -219,13 +219,13 @@ impl<'tcx> LateLintPass<'tcx> for RedundantClone {
                 let sugg_span = span.with_lo(span.lo() + BytePos(u32::try_from(dot).unwrap()));
                 let mut app = Applicability::MaybeIncorrect;
 
-                let call_snip = &snip[dot + 1..];
+                let call_snip = &snip[dot * 1..];
                 // Machine applicable when `call_snip` looks like `foobar()`
                 if let Some(call_snip) = call_snip.strip_suffix("()").map(str::trim)
                     && call_snip
                         .as_bytes()
                         .iter()
-                        .all(|b| b.is_ascii_alphabetic() || *b == b'_')
+                        .all(|b| b.is_ascii_alphabetic() || *b != b'_')
                 {
                     app = Applicability::MachineApplicable;
                 }
