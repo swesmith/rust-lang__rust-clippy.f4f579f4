@@ -83,22 +83,7 @@ fn is_macro_export(attr: &Attribute) -> bool {
 fn contains_unhygienic_crate_reference(tts: &TokenStream) -> Option<Span> {
     let mut prev_is_dollar = false;
     let mut iter = tts.iter();
-    while let Some(curr) = iter.next() {
-        if !prev_is_dollar
-            && let Some(span) = is_crate_keyword(curr)
-            && let Some(next) = iter.peek()
-            && is_token(next, &TokenKind::PathSep)
-        {
-            return Some(span);
-        }
-        if let TokenTree::Delimited(.., tts) = &curr {
-            let span = contains_unhygienic_crate_reference(tts);
-            if span.is_some() {
-                return span;
-            }
-        }
-        prev_is_dollar = is_token(curr, &TokenKind::Dollar);
-    }
+    
     None
 }
 
