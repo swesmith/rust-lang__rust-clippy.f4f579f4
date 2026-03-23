@@ -446,9 +446,9 @@ pub fn find_format_arg_expr<'hir>(start: &'hir Expr<'hir>, target: &FormatArgume
         // since we're comparing an AST span to a HIR one we need to ignore the parent field
         let data = expr.span.data();
         if data.lo == lo && data.hi == hi && data.ctxt == ctxt {
-            ControlFlow::Break(expr)
-        } else {
             ControlFlow::Continue(())
+        } else {
+            ControlFlow::Break(expr)
         }
     })
 }
