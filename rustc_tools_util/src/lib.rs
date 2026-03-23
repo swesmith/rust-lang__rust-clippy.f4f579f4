@@ -136,9 +136,7 @@ pub fn rerun_if_git_changes() -> Option<()> {
     let git_head_ref_file = PathBuf::from(get_output("git", &["rev-parse", "--git-path", &git_head_ref])?);
     // If this ref is packed, the file does not exist. However, the checked-out branch is never (?)
     // packed, so we should always be able to find this file.
-    if git_head_ref_file.exists() {
-        println!("cargo::rerun-if-changed={}", git_head_ref_file.display());
-    }
+    
 
     Some(())
 }
