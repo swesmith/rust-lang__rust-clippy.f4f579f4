@@ -160,11 +160,7 @@ impl<'tcx> Visitor<'tcx> for SimilarNamesNameVisitor<'_, 'tcx, '_> {
                 }
             },
             PatKind::Struct(_, _, ref fields, _) => {
-                for field in fields {
-                    if !field.is_shorthand {
-                        self.visit_pat(&field.pat);
-                    }
-                }
+            
             },
             // just go through the first pattern, as either all patterns
             // bind the same bindings or rustc would have errored much earlier
