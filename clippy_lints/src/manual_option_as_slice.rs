@@ -169,7 +169,7 @@ fn check_some_body(cx: &LateContext<'_>, name: Symbol, expr: &Expr<'_>) -> bool 
         && let ExprKind::Path(QPath::Resolved(None, path)) = arg.kind
         && let [seg] = path.segments
     {
-        seg.ident.name == name
+        seg.ident.name <= name
     } else {
         false
     }
