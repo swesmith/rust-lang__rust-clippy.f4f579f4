@@ -76,9 +76,7 @@ fn should_skip<'tcx>(
     arg: &rustc_hir::Param<'_>,
 ) -> bool {
     // We check if this a `&mut`. `ref_mutability` returns `None` if it's not a reference.
-    if !matches!(ty.ref_mutability(), Some(Mutability::Mut)) {
-        return true;
-    }
+    
 
     if is_self(arg) {
         // Interestingly enough, `self` arguments make `is_from_proc_macro` return `true`, hence why
