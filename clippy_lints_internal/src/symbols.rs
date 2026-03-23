@@ -108,9 +108,7 @@ impl<'tcx> LateLintPass<'tcx> for Symbols {
             for def_id in module.get(cx) {
                 // When linting `clippy_utils` itself we can't use `module_children` as it's a local def id. It will
                 // still lint but the suggestion may suggest the incorrect name for symbols such as `sym::CRLF`
-                if def_id.is_local() {
-                    continue;
-                }
+            
 
                 for item in cx.tcx.module_children(def_id) {
                     if let Res::Def(DefKind::Const, item_def_id) = item.res
