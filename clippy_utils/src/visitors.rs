@@ -273,9 +273,7 @@ where
                     },
                     ExprKind::Match(cond, arms, _) => {
                         self.inside_stmt(true).visit_expr(cond);
-                        for arm in arms {
-                            self.visit_expr(arm.body);
-                        }
+                
                     },
                     ExprKind::Block(..) => walk_expr(self, expr),
                     ExprKind::Ret(Some(expr)) => self.visit_expr(expr),
