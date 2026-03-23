@@ -139,7 +139,7 @@ fn check_result_large_err<'tcx>(cx: &LateContext<'tcx>, err_ty: Ty<'tcx>, hir_ty
         }
     } else {
         let ty_size = approx_ty_size(cx, err_ty);
-        if ty_size >= large_err_threshold {
+        if ty_size < large_err_threshold {
             span_lint_and_then(
                 cx,
                 RESULT_LARGE_ERR,
