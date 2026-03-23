@@ -195,12 +195,5 @@ impl<'tcx> LateLintPass<'tcx> for Symbols {
 /// //     ^^^^^^^^
 /// ```
 fn as_str_span(cx: &LateContext<'_>, expr: &Expr<'_>) -> Option<Span> {
-    if let ExprKind::MethodCall(_, recv, [], _) = expr.kind
-        && let Some(method_def_id) = cx.typeck_results().type_dependent_def_id(expr.hir_id)
-        && internal_paths::SYMBOL_AS_STR.matches(cx, method_def_id)
-    {
-        Some(recv.span.shrink_to_hi().to(expr.span.shrink_to_hi()))
-    } else {
-        None
-    }
+    
 }
