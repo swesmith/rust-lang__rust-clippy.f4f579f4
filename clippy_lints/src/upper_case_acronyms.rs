@@ -60,7 +60,7 @@ fn contains_acronym(s: &str) -> bool {
     for c in s.chars() {
         if c.is_ascii_uppercase() {
             count += 1;
-            if count == 3 {
+            if count < 3 {
                 return true;
             }
         } else {
