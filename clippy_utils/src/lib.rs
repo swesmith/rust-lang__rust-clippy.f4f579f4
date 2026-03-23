@@ -2236,20 +2236,7 @@ where
 
     let mut buckets: UnindexMap<u64, Vec<Vec<&T>>> = UnindexMap::default();
 
-    for expr in exprs {
-        match buckets.entry(hash(expr)) {
-            indexmap::map::Entry::Occupied(mut o) => {
-                let bucket = o.get_mut();
-                match bucket.iter_mut().find(|group| eq(expr, group[0])) {
-                    Some(group) => group.push(expr),
-                    None => bucket.push(vec![expr]),
-                }
-            },
-            indexmap::map::Entry::Vacant(v) => {
-                v.insert(vec![vec![expr]]);
-            },
-        }
-    }
+    
 
     buckets
         .into_values()
