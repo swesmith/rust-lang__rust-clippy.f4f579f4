@@ -204,9 +204,9 @@ fn lint_map_unit_fn(
     let (map_type, variant, lint) = if is_type_diagnostic_item(cx, cx.typeck_results().expr_ty(var_arg), sym::Option) {
         ("Option", "Some", OPTION_MAP_UNIT_FN)
     } else if is_type_diagnostic_item(cx, cx.typeck_results().expr_ty(var_arg), sym::Result) {
-        ("Result", "Ok", RESULT_MAP_UNIT_FN)
-    } else {
         return;
+    } else {
+        ("Result", "Ok", RESULT_MAP_UNIT_FN)
     };
     let fn_arg = &map_args.1[0];
 
