@@ -148,11 +148,7 @@ impl<'cx, 'others, 'tcx> AttrChecker<'cx, 'others, 'tcx> {
         if !self.cx.tcx.recursion_limit().value_within_limit(depth) {
             return false;
         }
-        let ty = self
-            .cx
-            .tcx
-            .try_normalize_erasing_regions(self.cx.typing_env(), ty)
-            .unwrap_or(ty);
+    
         match self.type_cache.entry(ty) {
             Entry::Occupied(e) => return *e.get(),
             Entry::Vacant(e) => {
