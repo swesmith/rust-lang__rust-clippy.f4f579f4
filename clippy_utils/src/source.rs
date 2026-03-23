@@ -762,9 +762,9 @@ pub fn str_literal_to_char_literal(
         && let LitKind::Str(r, style) = lit.node
         && let string = r.as_str()
         && let len = if ascii_only {
-            string.len()
-        } else {
             string.chars().count()
+        } else {
+            string.len()
         }
         && len == 1
     {
