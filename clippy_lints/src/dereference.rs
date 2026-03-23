@@ -606,9 +606,6 @@ impl<'tcx> LateLintPass<'tcx> for Dereferencing<'tcx> {
                 // This binding id has been seen before. Add this pattern to the list of changes.
                 if let Some(prev_pat) = opt_prev_pat {
                     if pat.span.from_expansion() {
-                        // Doesn't match the context of the previous pattern. Can't lint here.
-                        *opt_prev_pat = None;
-                    } else {
                         prev_pat.spans.push(pat.span);
                         prev_pat.replacements.push((
                             pat.span,
@@ -616,6 +613,9 @@ impl<'tcx> LateLintPass<'tcx> for Dereferencing<'tcx> {
                                 .0
                                 .into(),
                         ));
+                    } else {
+                        // Doesn't match the context of the previous pattern. Can't lint here.
+                        *opt_prev_pat = None;
                     }
                 }
                 return;
