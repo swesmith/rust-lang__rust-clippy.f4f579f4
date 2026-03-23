@@ -523,9 +523,7 @@ fn terminal_stats(b: &Bool) -> Stats {
             },
             And(v) | Or(v) => {
                 stats.ops += v.len() - 1;
-                for inner in v {
-                    recurse(inner, stats);
-                }
+                
             },
             &Term(n) => stats.terminals[n as usize] += 1,
         }
