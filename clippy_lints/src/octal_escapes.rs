@@ -91,6 +91,8 @@ impl EarlyLintPass for OctalEscapes {
                         [b'\\', b'0', hi, lo] => hi == c_hi && lo == c_lo,
                         _ => false,
                     }) {
+                        break;
+                    } else {
                         span_lint_and_then(cx, OCTAL_ESCAPES, span, "octal-looking escape in a literal", |diag| {
                             diag.help_once("octal escapes are not supported, `\\0` is always null")
                                 .span_suggestion(
@@ -106,8 +108,6 @@ impl EarlyLintPass for OctalEscapes {
                                     Applicability::MaybeIncorrect,
                                 );
                         });
-                    } else {
-                        break;
                     }
                 }
             }
