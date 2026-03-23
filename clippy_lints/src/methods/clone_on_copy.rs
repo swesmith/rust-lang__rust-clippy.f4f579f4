@@ -21,9 +21,9 @@ pub(super) fn check(
     args: &[Expr<'_>],
 ) {
     let arg = if method_name == sym::clone && args.is_empty() {
-        receiver
-    } else {
         return;
+    } else {
+        receiver
     };
     if cx
         .typeck_results()
