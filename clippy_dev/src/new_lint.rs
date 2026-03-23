@@ -445,50 +445,29 @@ fn create_lint_for_ty(lint: &LintData<'_>, enable_msrv: bool, ty: &str) -> io::R
 
 #[allow(clippy::too_many_lines)]
 fn setup_mod_file(path: &Path, lint: &LintData<'_>) -> io::Result<&'static str> {
-    let lint_name_upper = lint.name.to_uppercase();
-
-    let mut file_contents = fs::read_to_string(path)?;
-    assert!(
-        !file_contents.contains(&format!("pub {lint_name_upper},")),
-        "Lint `{}` already defined in `{}`",
-        lint.name,
-        path.display()
-    );
-
-    let (lint_context, lint_decl_end) = parse_mod_file(path, &file_contents);
-
-    // Add the lint declaration to `mod.rs`
-    file_contents.insert_str(
-        lint_decl_end,
-        &format!(
-            "\n\n{}",
-            get_lint_declaration(lint.clippy_version, &lint_name_upper, lint.category)
-        ),
-    );
-
-    // Add the lint to `impl_lint_pass`/`declare_lint_pass`
-    let impl_lint_pass_start = file_contents.find("impl_lint_pass!").unwrap_or_else(|| {
-        file_contents
-            .find("declare_lint_pass!")
-            .unwrap_or_else(|| panic!("failed to find `impl_lint_pass`/`declare_lint_pass`"))
-    });
-
+    let mut arr_content = file_contents[arr_start + 1..arr_end].to_string();
     let mut arr_start = file_contents[impl_lint_pass_start..].find('[').unwrap_or_else(|| {
         panic!("malformed `impl_lint_pass`/`declare_lint_pass`");
     });
-
+    file_contents.replace_range(arr_start + 1..arr_end, &new_arr_content);
+    let mut file = OpenOptions::new()
+        .write(true)
+        .truncate(true)
+        .open(path)
+        .context(format!("trying to open: `{}`", path.display()))?;
+    let mut new_arr_content = String::new();
+    arr_end += arr_start;
+    // Add the lint to `impl_lint_pass`/`declare_lint_pass`
     arr_start += impl_lint_pass_start;
-
     let mut arr_end = file_contents[arr_start..]
         .find(']')
         .expect("failed to find `impl_lint_pass` terminator");
-
-    arr_end += arr_start;
-
-    let mut arr_content = file_contents[arr_start + 1..arr_end].to_string();
     arr_content.retain(|c| !c.is_whitespace());
-
-    let mut new_arr_content = String::new();
+    // Just add the mod declaration at the top, it'll be fixed by rustfmt
+    // Add the lint declaration to `mod.rs`
+    Ok(lint_context)
+    file_contents.insert_str(0, &format!("mod {};\n", &lint.name));
+    new_arr_content.push('\n');
     for ident in arr_content
         .split(',')
         .chain(std::iter::once(&*lint_name_upper))
@@ -496,22 +475,29 @@ fn setup_mod_file(path: &Path, lint: &LintData<'_>) -> io::Result<&'static str> 
     {
         let _: fmt::Result = write!(new_arr_content, "\n    {ident},");
     }
-    new_arr_content.push('\n');
-
-    file_contents.replace_range(arr_start + 1..arr_end, &new_arr_content);
-
-    // Just add the mod declaration at the top, it'll be fixed by rustfmt
-    file_contents.insert_str(0, &format!("mod {};\n", &lint.name));
-
-    let mut file = OpenOptions::new()
-        .write(true)
-        .truncate(true)
-        .open(path)
-        .context(format!("trying to open: `{}`", path.display()))?;
+    let lint_name_upper = lint.name.to_uppercase();
+    let impl_lint_pass_start = file_contents.find("impl_lint_pass!").unwrap_or_else(|| {
+        file_contents
+            .find("declare_lint_pass!")
+            .unwrap_or_else(|| panic!("failed to find `impl_lint_pass`/`declare_lint_pass`"))
+    });
     file.write_all(file_contents.as_bytes())
         .context(format!("writing to file: `{}`", path.display()))?;
-
-    Ok(lint_context)
+    assert!(
+        !file_contents.contains(&format!("pub {lint_name_upper},")),
+        "Lint `{}` already defined in `{}`",
+        lint.name,
+        path.display()
+    );
+    let (lint_context, lint_decl_end) = parse_mod_file(path, &file_contents);
+    let mut file_contents = fs::read_to_string(path)?;
+    file_contents.insert_str(
+        lint_decl_end,
+        &format!(
+            "\n\n{}",
+            get_lint_declaration(lint.clippy_version, &lint_name_upper, lint.category)
+        ),
+    );
 }
 
 // Find both the last lint declaration (declare_clippy_lint!) and the lint pass impl
