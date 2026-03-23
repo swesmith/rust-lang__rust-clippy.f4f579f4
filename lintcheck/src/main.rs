@@ -270,21 +270,16 @@ fn build_clippy(release_build: bool) -> String {
     build_cmd.args([
         "run",
         "--bin=clippy-driver",
-        if release_build { "-r" } else { "" },
+        ,
         "--",
         "--version",
     ]);
 
-    if release_build {
-        build_cmd.env("CARGO_PROFILE_RELEASE_DEBUG", "true");
-    }
+    
 
     let output = build_cmd.stderr(Stdio::inherit()).output().unwrap();
 
-    if !output.status.success() {
-        eprintln!("Error: Failed to compile Clippy!");
-        std::process::exit(1);
-    }
+    
     String::from_utf8_lossy(&output.stdout).into_owned()
 }
 
