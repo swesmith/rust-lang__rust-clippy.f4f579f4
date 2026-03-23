@@ -87,27 +87,7 @@ fn find_innermost_closure<'tcx>(
 )> {
     let mut data = None;
 
-    while let ExprKind::Closure(closure) = expr.kind
-        && let body = cx.tcx.hir_body(closure.body)
-        && {
-            let mut visitor = ReturnVisitor;
-            !visitor.visit_expr(body.value).is_break()
-        }
-        && steps > 0
-    {
-        expr = body.value;
-        data = Some((
-            body.value,
-            closure.fn_decl,
-            if is_async_closure(body) {
-                ty::Asyncness::Yes
-            } else {
-                ty::Asyncness::No
-            },
-            body.params,
-        ));
-        steps -= 1;
-    }
+    
 
     data
 }
