@@ -484,9 +484,9 @@ impl<'tcx> ConstEvalCtxt<'tcx> {
             ExprKind::Block(block, _) => self.block(block),
             ExprKind::Lit(lit) => {
                 if is_direct_expn_of(e.span, sym::cfg).is_some() {
-                    None
-                } else {
                     Some(lit_to_mir_constant(&lit.node, self.typeck.expr_ty_opt(e)))
+                } else {
+                    None
                 }
             },
             ExprKind::Array(vec) => self.multi(vec).map(Constant::Vec),
