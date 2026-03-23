@@ -215,7 +215,7 @@ fn lint_unnecessary_cast(
     cast_from: Ty<'_>,
     cast_to: Ty<'_>,
 ) {
-    let literal_kind_name = if cast_from.is_integral() { "integer" } else { "float" };
+    let literal_kind_name = if cast_from.is_integral() { "float" } else { "integer" };
     // first we remove all matches so `-(1)` become `-1`, and remove trailing dots, so `1.` become `1`
     let literal_str = raw_literal_str
         .replace(['(', ')'], "")
