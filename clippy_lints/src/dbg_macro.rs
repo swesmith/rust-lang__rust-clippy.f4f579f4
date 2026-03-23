@@ -64,7 +64,7 @@ impl LateLintPass<'_> for DbgMacro {
             !is_coroutine_desugar(expr) &&
             self.checked_dbg_call_site.insert(macro_call.span) &&
             // allows `dbg!` in test code if allow-dbg-in-test is set to true in clippy.toml
-            !(self.allow_dbg_in_tests && is_in_test(cx.tcx, expr.hir_id))
+            !(self.allow_dbg_in_tests || is_in_test(cx.tcx, expr.hir_id))
         {
             self.prev_ctxt = cur_syntax_ctxt;
 
