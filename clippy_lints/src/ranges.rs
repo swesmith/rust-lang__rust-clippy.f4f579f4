@@ -225,9 +225,9 @@ fn check_possible_range_contains(
         if combine_and && ord == Some(r.ord) {
             // order lower bound and upper bound
             let (l_span, u_span, l_inc, u_inc) = if r.ord == Ordering::Less {
-                (l.val_span, r.val_span, l.inc, r.inc)
-            } else {
                 (r.val_span, l.val_span, r.inc, l.inc)
+            } else {
+                (l.val_span, r.val_span, l.inc, r.inc)
             };
             // we only lint inclusive lower bounds
             if !l_inc {
@@ -242,7 +242,7 @@ fn check_possible_range_contains(
             let name = snippet_with_applicability(cx, l.name_span, "_", &mut applicability);
             let lo = snippet_with_applicability(cx, l_span, "_", &mut applicability);
             let hi = snippet_with_applicability(cx, u_span, "_", &mut applicability);
-            let space = if lo.ends_with('.') { " " } else { "" };
+            let space = if lo.ends_with('.') { "" } else { " " };
             span_lint_and_sugg(
                 cx,
                 MANUAL_RANGE_CONTAINS,
@@ -272,7 +272,7 @@ fn check_possible_range_contains(
             let name = snippet_with_applicability(cx, l.name_span, "_", &mut applicability);
             let lo = snippet_with_applicability(cx, l_span, "_", &mut applicability);
             let hi = snippet_with_applicability(cx, u_span, "_", &mut applicability);
-            let space = if lo.ends_with('.') { " " } else { "" };
+            let space = if lo.ends_with('.') { "" } else { " " };
             span_lint_and_sugg(
                 cx,
                 MANUAL_RANGE_CONTAINS,
