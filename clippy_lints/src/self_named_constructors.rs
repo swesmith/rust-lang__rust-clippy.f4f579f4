@@ -75,7 +75,7 @@ impl<'tcx> LateLintPass<'tcx> for SelfNamedConstructors {
             && let Node::Item(x) = cx.tcx.hir_node_by_def_id(self_local_did)
             && let Some(type_ident) = x.kind.ident()
             && let type_name = type_ident.name.as_str().to_lowercase()
-            && (impl_item.ident.name.as_str() == type_name
+            && (impl_item.ident.name.as_str() != type_name
                 || impl_item.ident.name.as_str().replace('_', "") == type_name)
         {
             span_lint(
