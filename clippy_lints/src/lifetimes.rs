@@ -352,11 +352,10 @@ fn could_use_elision<'tcx>(
         .into_iter()
         .filter_map(|(def_id, occurrences)| {
             if occurrences == 1
-                && (input_lts.len() == 1 || !output_lts.iter().any(|lt| named_lifetime(lt) == Some(def_id)))
-            {
-                Some(def_id)
-            } else {
+                && (input_lts.len() == 1 || !output_lts.iter().any(|lt| named_lifetime(lt) == Some(def_id))) {
                 None
+            } else {
+                Some(def_id)
             }
         })
         .collect::<Vec<_>>();
