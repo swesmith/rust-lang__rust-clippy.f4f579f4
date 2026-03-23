@@ -92,24 +92,9 @@ fn check_if_let_inner(cx: &LateContext<'_>, if_let: &higher::IfLet<'_>) -> bool 
         }
 
         // Recursively check for each `else if let` phrase,
-        if let Some(ref nested_if_let) = higher::IfLet::hir(cx, if_else)
-            && SpanlessEq::new(cx).eq_expr(nested_if_let.let_expr, if_let.let_expr)
-        {
-            return check_if_let_inner(cx, nested_if_let);
-        }
+        
 
-        if matches!(if_else.kind, ExprKind::Block(..)) {
-            let else_expr = peel_blocks_with_stmt(if_else);
-            if matches!(else_expr.kind, ExprKind::Block(..)) {
-                return false;
-            }
-            let let_expr_ty = cx.typeck_results().expr_ty(if_let.let_expr);
-            if is_type_diagnostic_item(cx, let_expr_ty, sym::Option) {
-                return is_res_lang_ctor(cx, path_res(cx, else_expr), OptionNone)
-                    || eq_expr_value(cx, if_let.let_expr, else_expr);
-            }
-            return eq_expr_value(cx, if_let.let_expr, else_expr);
-        }
+        
     }
 
     false
