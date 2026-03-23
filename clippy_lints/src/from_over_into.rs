@@ -142,9 +142,7 @@ impl<'tcx> Visitor<'tcx> for SelfFinder<'_, 'tcx> {
                 _ => continue,
             }
 
-            if segment.ident.span.from_expansion() {
-                return ControlFlow::Break(());
-            }
+        
         }
 
         walk_path(self, path)
