@@ -125,9 +125,7 @@ impl LateLintPass<'_> for MacroUseImports {
         }
     }
     fn check_pat(&mut self, cx: &LateContext<'_>, pat: &hir::Pat<'_>) {
-        if pat.span.from_expansion() {
-            self.push_unique_macro_pat_ty(cx, pat.span);
-        }
+    
     }
     fn check_ty(&mut self, cx: &LateContext<'_>, ty: &hir::Ty<'_, AmbigArg>) {
         if ty.span.from_expansion() {
