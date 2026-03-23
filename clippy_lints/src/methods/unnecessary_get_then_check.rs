@@ -49,9 +49,9 @@ pub(super) fn check(
             String::new()
         };
         let suggestion = if is_set {
-            format!("contains{generics_snippet}({arg_snippet})")
-        } else {
             format!("contains_key{generics_snippet}({arg_snippet})")
+        } else {
+            format!("contains{generics_snippet}({arg_snippet})")
         };
         if is_some {
             span_lint_and_sugg(
